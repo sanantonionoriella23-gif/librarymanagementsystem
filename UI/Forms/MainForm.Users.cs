@@ -1,0 +1,438 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace LibraryManagementSystem
+{
+    partial class MainForm
+    {
+        private int _selectedUserId = 0;
+
+        private Panel pnlUsersView = null!;
+        private DataGridView dgvUsers = null!;
+        private SectionBox secUserDetails = null!;
+        private TextBox txtUserUsername = null!;
+        private TextBox txtUserFullName = null!;
+        private TextBox txtUserEmail = null!;
+        private ComboBox cmbUserRole = null!;
+        private CheckBox chkUserIsActive = null!;
+        private TextBox txtUserPassword = null!;
+        private Button btnUserAdd = null!;
+        private Button btnUserUpdate = null!;
+        private Button btnUserResetPassword = null!;
+        private Button btnUserDelete = null!;
+        private Button btnUserClear = null!;
+
+        private void InitializeUsersView()
+        {
+            pnlUsersView = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Size = new Size(1371, 1098),
+                Padding = new Padding(24, 20, 24, 24),
+                BackColor = Color.Transparent,
+                Visible = false,
+                Name = "pnlUsersView"
+            };
+
+            dgvUsers = new DataGridView
+            {
+                Dock = DockStyle.Fill,
+                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize,
+                Name = "dgvUsers",
+                RowHeadersWidth = 62,
+                TabIndex = 0
+            };
+            Theme.StyleDataGridView(dgvUsers);
+
+            var pnlUsersSpacer = new Panel
+            {
+                Dock = DockStyle.Right,
+                Width = 20,
+                BackColor = Color.Transparent
+            };
+
+            secUserDetails = new SectionBox
+            {
+                Dock = DockStyle.Right,
+                Width = 550,
+                AutoScroll = true,
+                BackColor = Color.White,
+                BorderRadius = 12,
+                HeaderColor = Color.FromArgb(233, 30, 99),
+                Padding = new Padding(23, 75, 23, 27),
+                ShowHeaderBar = true,
+                Title = "User Account Credentials & Roles",
+                Name = "secUserDetails"
+            };
+
+            var lblUserUsername = CreateFieldLabel("Username:", new Point(29, 50));
+            txtUserUsername = CreateFieldTextBox(new Point(29, 80), 491, 1, fontSize: 9.5F);
+
+            var lblUserFullName = CreateFieldLabel("Full Name:", new Point(29, 128));
+            txtUserFullName = CreateFieldTextBox(new Point(29, 158), 491, 3, fontSize: 9.5F);
+
+            var lblUserEmail = CreateFieldLabel("Email:", new Point(29, 212));
+            txtUserEmail = CreateFieldTextBox(new Point(29, 242), 491, 5, fontSize: 9.5F);
+
+            var lblUserRole = CreateFieldLabel("Hierarchy Role:", new Point(29, 300));
+            cmbUserRole = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Font = new Font("Segoe UI", 9.5F),
+                FormattingEnabled = true,
+                Location = new Point(29, 333),
+                Size = new Size(491, 33),
+                TabIndex = 7
+            };
+            cmbUserRole.Items.AddRange(new object[] { "Admin", "Librarian", "User" });
+            cmbUserRole.SelectedIndex = 1; // Default to Librarian
+
+            var lblUserPassword = CreateFieldLabel("Password / New Pass:", new Point(29, 400));
+            txtUserPassword = CreateFieldTextBox(new Point(29, 433), 491, 10, fontSize: 9.5F);
+
+            chkUserIsActive = new CheckBox
+            {
+                AutoSize = true,
+                Checked = true,
+                CheckState = CheckState.Checked,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(46, 125, 50),
+                Location = new Point(29, 508),
+                Text = "Account Active && Enabled",
+                UseVisualStyleBackColor = true,
+                TabIndex = 8
+            };
+
+            btnUserAdd = new Button
+            {
+                BackColor = Color.FromArgb(233, 30, 99),
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.White,
+                Location = new Point(29, 575),
+                Size = new Size(236, 60),
+                Text = "+ Add User",
+                UseVisualStyleBackColor = false,
+                TabIndex = 11
+            };
+
+            btnUserUpdate = new Button
+            {
+                BackColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(233, 30, 99),
+                Location = new Point(286, 575),
+                Size = new Size(236, 60),
+                Text = "Update User",
+                UseVisualStyleBackColor = false,
+                TabIndex = 12
+            };
+
+            btnUserResetPassword = new Button
+            {
+                BackColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(194, 24, 91),
+                Location = new Point(29, 650),
+                Size = new Size(236, 57),
+                Text = "Reset Password",
+                UseVisualStyleBackColor = false,
+                TabIndex = 13
+            };
+
+            btnUserDelete = new Button
+            {
+                BackColor = Color.FromArgb(255, 235, 238),
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(198, 40, 40),
+                Location = new Point(286, 650),
+                Size = new Size(236, 57),
+                Text = "Delete User",
+                UseVisualStyleBackColor = false,
+                TabIndex = 14
+            };
+
+            btnUserClear = new Button
+            {
+                BackColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(108, 117, 125),
+                Location = new Point(29, 725),
+                Size = new Size(493, 50),
+                Text = "Clear Fields",
+                UseVisualStyleBackColor = false,
+                TabIndex = 15
+            };
+
+            Theme.StylePrimaryButton(btnUserAdd);
+            Theme.StyleSecondaryButton(btnUserUpdate);
+            Theme.StyleSecondaryButton(btnUserResetPassword);
+            Theme.StyleSecondaryButton(btnUserClear);
+
+            secUserDetails.Controls.AddRange(new Control[]
+            {
+                btnUserClear, btnUserDelete, btnUserResetPassword, btnUserUpdate, btnUserAdd,
+                txtUserPassword, lblUserPassword,
+                chkUserIsActive,
+                cmbUserRole, lblUserRole,
+                txtUserEmail, lblUserEmail,
+                txtUserFullName, lblUserFullName,
+                txtUserUsername, lblUserUsername
+            });
+
+            pnlUsersView.Controls.Add(dgvUsers);
+            pnlUsersView.Controls.Add(pnlUsersSpacer);
+            pnlUsersView.Controls.Add(secUserDetails);
+            pnlContent.Controls.Add(pnlUsersView);
+
+            // Wire Users events
+            dgvUsers.SelectionChanged += (s, e) =>
+            {
+                if (dgvUsers.CurrentRow != null && dgvUsers.CurrentRow.DataBoundItem is User user)
+                {
+                    PopulateUserFields(user);
+                }
+            };
+            btnUserAdd.Click += (s, e) => PerformAddUser();
+            btnUserUpdate.Click += (s, e) => PerformUpdateUser();
+            btnUserResetPassword.Click += (s, e) => PerformResetPassword();
+            btnUserDelete.Click += (s, e) => PerformDeleteUser();
+            btnUserClear.Click += (s, e) => ClearUserFields();
+        }
+
+        private void LoadUsers()
+        {
+            try
+            {
+                var list = Database.GetUsers();
+                dgvUsers.DataSource = null;
+                dgvUsers.DataSource = list;
+
+                foreach (DataGridViewColumn col in dgvUsers.Columns)
+                {
+                    string prop = col.DataPropertyName ?? col.Name ?? "";
+                    if (string.Equals(prop, "PasswordHash", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.Visible = false;
+                    }
+                    else if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "ID";
+                        col.Width = 50;
+                    }
+                    else if (string.Equals(prop, "Username", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Username";
+                        col.Width = 120;
+                    }
+                    else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Full Name";
+                        col.Width = 180;
+                    }
+                    else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Email";
+                        col.Width = 180;
+                    }
+                    else if (string.Equals(prop, "Role", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Role";
+                        col.Width = 100;
+                    }
+                    else if (string.Equals(prop, "IsActive", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Active";
+                        col.Width = 80;
+                    }
+                    else if (string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
+                    {
+                        col.HeaderText = "Created Date";
+                        col.Width = 130;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Error in LoadUsers: " + ex.Message);
+            }
+        }
+
+        private void PopulateUserFields(User user)
+        {
+            _selectedUserId = user.Id;
+            txtUserUsername.Text = user.Username;
+            txtUserFullName.Text = user.FullName;
+            txtUserEmail.Text = user.Email;
+            chkUserIsActive.Checked = user.IsActive;
+
+            txtUserUsername.ReadOnly = true;
+            txtUserPassword.Clear();
+
+            string roleStr = user.Role.ToString();
+            if (cmbUserRole.Items.Contains(roleStr)) cmbUserRole.SelectedItem = roleStr;
+        }
+
+        private void ClearUserFields()
+        {
+            _selectedUserId = 0;
+            txtUserUsername.ReadOnly = false;
+            txtUserUsername.Clear();
+            txtUserFullName.Clear();
+            txtUserEmail.Clear();
+            txtUserPassword.Clear();
+            chkUserIsActive.Checked = true;
+            cmbUserRole.SelectedIndex = 1;
+        }
+
+        private void PerformAddUser()
+        {
+            string username = txtUserUsername.Text.Trim();
+            string fullName = txtUserFullName.Text.Trim();
+            string password = txtUserPassword.Text.Trim();
+
+            if (string.IsNullOrEmpty(username))
+            {
+                MessageBox.Show("Username cannot be empty.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserUsername.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(fullName))
+            {
+                MessageBox.Show("Full Name cannot be empty.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserFullName.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password is required for new accounts.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserPassword.Focus();
+                return;
+            }
+
+            UserRole role = Enum.TryParse<UserRole>(cmbUserRole.SelectedItem?.ToString(), out var r) ? r : UserRole.User;
+
+            var user = new User
+            {
+                Username = username,
+                FullName = fullName,
+                Email = txtUserEmail.Text.Trim(),
+                Role = role,
+                IsActive = chkUserIsActive.Checked
+            };
+
+            if (Database.AddUser(user, password))
+            {
+                MessageBox.Show($"User '{username}' created successfully as {role}!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadUsers();
+                ClearUserFields();
+            }
+            else
+            {
+                MessageBox.Show("Failed to create user. The username might already be in use.", "Creation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void PerformUpdateUser()
+        {
+            if (_selectedUserId <= 0)
+            {
+                MessageBox.Show("Please select a user to update.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string fullName = txtUserFullName.Text.Trim();
+            if (string.IsNullOrEmpty(fullName))
+            {
+                MessageBox.Show("Full Name cannot be empty.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserFullName.Focus();
+                return;
+            }
+
+            UserRole role = Enum.TryParse<UserRole>(cmbUserRole.SelectedItem?.ToString(), out var r) ? r : UserRole.User;
+
+            var user = new User
+            {
+                Id = _selectedUserId,
+                Username = txtUserUsername.Text.Trim(),
+                FullName = fullName,
+                Email = txtUserEmail.Text.Trim(),
+                Role = role,
+                IsActive = chkUserIsActive.Checked
+            };
+
+            if (Database.UpdateUser(user))
+            {
+                MessageBox.Show("User profile updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadUsers();
+            }
+            else
+            {
+                MessageBox.Show("Failed to update user profile.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void PerformResetPassword()
+        {
+            if (_selectedUserId <= 0)
+            {
+                MessageBox.Show("Please select a user to reset password.", "Selection required", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string newPassword = txtUserPassword.Text.Trim();
+            if (string.IsNullOrEmpty(newPassword))
+            {
+                MessageBox.Show("Please enter the new password in the password field.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserPassword.Focus();
+                return;
+            }
+
+            if (Database.ResetUserPassword(_selectedUserId, newPassword))
+            {
+                MessageBox.Show($"Password for '{txtUserUsername.Text}' has been reset successfully!", "Password Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtUserPassword.Clear();
+            }
+            else
+            {
+                MessageBox.Show("Failed to reset password.", "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void PerformDeleteUser()
+        {
+            if (_selectedUserId <= 0)
+            {
+                MessageBox.Show("Please select a user to delete.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (_selectedUserId == Session.CurrentUser?.Id)
+            {
+                MessageBox.Show("You cannot delete your own currently logged-in account.", "Operation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (MessageBox.Show($"Are you sure you want to permanently delete account '{txtUserUsername.Text}'?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                if (Database.DeleteUser(_selectedUserId))
+                {
+                    MessageBox.Show("User account deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadUsers();
+                    ClearUserFields();
+                }
+                else
+                {
+                    MessageBox.Show("Failed to delete user.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+    }
+}

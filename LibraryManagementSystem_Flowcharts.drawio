@@ -1,0 +1,1467 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" pages="10">
+  <diagram id="diag_1" name="1. Role Access (Admin, Librarian, User)">
+    <mxGraphModel dx="1493" dy="775" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Start" vertex="1">
+          <mxGeometry height="50" width="180" x="670" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_init" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Initialize SQLite Database&lt;br&gt;(schema.sql)" vertex="1">
+          <mxGeometry height="50" width="180" x="670" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_login" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Login Form" vertex="1">
+          <mxGeometry height="50" width="180" x="670" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter Username &amp; Password&lt;br/&gt;and Click &#39;Sign In&#39;" vertex="1">
+          <mxGeometry height="50" width="200" x="660" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_auth" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Authenticate Credentials&lt;br/&gt;in Users Table?" vertex="1">
+          <mxGeometry height="80" width="200" x="660" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display &#39;Invalid username or password&#39; Error" vertex="1">
+          <mxGeometry height="50" width="220" x="940" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_0" edge="1" parent="1" source="p1_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_1" edge="1" parent="1" source="p1_init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_2" edge="1" parent="1" source="p1_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_input" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_3" edge="1" parent="1" source="p1_input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_auth" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_auth_no" edge="1" parent="1" source="p1_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1_err" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_err_back" edge="1" parent="1" source="p1_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p1_input" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_eval" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Evaluate User Role&lt;br/&gt;(from Session Context)" vertex="1">
+          <mxGeometry height="70" width="200" x="660" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_auth_yes" edge="1" parent="1" source="p1_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_eval" value="Yes">
+          <mxGeometry relative="1" x="-0.36" y="-19" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_adm_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="SYSTEM ADMINISTRATOR" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_dash" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="Display MainForm (Admin View)&lt;br/&gt;• Metrics: Volumes, Shelf, Circ, Overdue, Patrons, Users" vertex="1">
+          <mxGeometry height="55" width="320" x="150" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="1. Books Catalog: Full CRUD + Print Spine Labels" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_m2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="2. Circulation Desk: Issue Books &amp; Process Returns" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_m3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="3. Member Management: Full CRUD + Print PVC Cards" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_m4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="4. Transaction History: Global Audit + CSV Export" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_m5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="5. User Account Mgmt: Staff Roles, Passwords, Delete" vertex="1">
+          <mxGeometry height="45" width="320" x="150" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="LIBRARY STAFF / LIBRARIAN" vertex="1">
+          <mxGeometry height="45" width="320" x="600" y="661" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_dash" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="Display MainForm (Staff View)&lt;br/&gt;• Metrics: Volumes, Shelf, Circ, Overdue, Patrons, Returns" vertex="1">
+          <mxGeometry height="55" width="320" x="600" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="1. Books Catalog: View, Add, Update + Spine Labels (Delete Blocked)" vertex="1">
+          <mxGeometry height="45" width="320" x="600" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_m2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="2. Circulation Desk: Issue Books &amp; Process Returns" vertex="1">
+          <mxGeometry height="45" width="320" x="600" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_m3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="3. Member Management: Register, Update, Print Cards (Delete Blocked)" vertex="1">
+          <mxGeometry height="45" width="320" x="600" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lib_m4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="4. Transaction History: View All Records + CSV Export" vertex="1">
+          <mxGeometry height="45" width="320" x="600" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_usr_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" value="STUDENT / PATRON (USER)" vertex="1">
+          <mxGeometry height="45" width="320" x="1050" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_usr_dash" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" value="Display MainForm (Student Portal)&lt;br/&gt;• Metrics: My Borrowed, My Overdue, Total Read, Available" vertex="1">
+          <mxGeometry height="55" width="320" x="1050" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_usr_m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" value="1. Borrow Books: Read-Only Catalog + 1-Click Self-Borrow" vertex="1">
+          <mxGeometry height="45" width="320" x="1050" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_usr_m2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" value="2. My Borrowed Books: Personal Loan History &amp; Overdue Dates" vertex="1">
+          <mxGeometry height="45" width="320" x="1050" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_to_adm" edge="1" parent="1" source="p1_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_adm_hdr" value="Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1_to_lib" edge="1" parent="1" source="p1_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p1_lib_hdr" value="Librarian">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_to_usr" edge="1" parent="1" source="p1_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1_usr_hdr" value="User (Student)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_2" name="2. Master Form Navigation &amp; Routing">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2_title" value="MASTER APPLICATION FORM NAVIGATION &amp; LIFECYCLE ROUTING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#334155;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="800" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_start" value="Start Application" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="670" y="90" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_login" value="Display LoginForm" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="160" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_auth" value="Authenticate &amp; Set Session Context" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="230" width="200" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_main" value="Display MainForm (Dashboard)&lt;br/&gt;Load Role Metrics &amp; Grid" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="305" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_start" target="p2_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_login" target="p2_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_auth" target="p2_main">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_select" value="User Selects Navigation Option&lt;br/&gt;(Sidebar or Metric Card)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="395" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_main" target="p2_select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_dec_mod" value="Which Module Selected?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="480" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_select" target="p2_dec_mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_books" value="Open BooksForm (Modal)&lt;br/&gt;ShowDialog()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="620" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_circ" value="Check Staff Role?&lt;br/&gt;Yes -&gt; Open BorrowReturnForm" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="300" y="620" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_mem" value="Check Staff Role?&lt;br/&gt;Yes -&gt; Open MembersForm" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="530" y="620" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_hist" value="Open TransactionHistoryForm&lt;br/&gt;(Filtered by role)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="620" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_users" value="Check Admin Role?&lt;br/&gt;Yes -&gt; Open UsersForm" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="620" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_logout" value="Confirm Sign Out?&lt;br/&gt;Yes -&gt; Clear Session" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="620" width="180" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_f_close" value="Close Application Window" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="620" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_b" value="Books" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_books">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_c" value="Borrow/Return" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_circ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_m" value="Members" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_mem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_h" value="Transactions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_hist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_u" value="Users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_l" value="Logout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_logout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m_x" value="Close (X)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p2_dec_mod" target="p2_f_close">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_refresh" value="Modal Form Closed by User&lt;br/&gt;Execute LoadDashboard() to refresh counts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="780" width="360" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ret1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_books" target="p2_refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ret2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_circ" target="p2_refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ret3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_mem" target="p2_refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ret4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_hist" target="p2_refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ret5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_users" target="p2_refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_back_main" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_refresh" target="p2_main">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_logout_back" value="Return to Login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2_f_logout" target="p2_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_3" name="3. User Login &amp; Authentication">
+    <mxGraphModel dx="1493" dy="775" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1200" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Start" vertex="1">
+          <mxGeometry height="45" width="180" x="510" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_init" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Initialize SQLite Database &amp; Schema" vertex="1">
+          <mxGeometry height="45" width="200" x="500" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display LoginForm" vertex="1">
+          <mxGeometry height="45" width="180" x="510" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter Username and Password" vertex="1">
+          <mxGeometry height="45" width="200" x="500" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_click" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Sign In&#39; Button (or press Enter)" vertex="1">
+          <mxGeometry height="45" width="220" x="490" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_val" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Validate Input:&lt;br/&gt;Check if username or password empty" vertex="1">
+          <mxGeometry height="50" width="240" x="480" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_dec1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine Whether&lt;br/&gt;Input is Valid?" vertex="1">
+          <mxGeometry height="75" width="220" x="490" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_err1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Error Message:&lt;br/&gt;&#39;Please enter both username and password.&#39;" vertex="1">
+          <mxGeometry height="50" width="260" x="780" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_1" edge="1" parent="1" source="p3_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_2" edge="1" parent="1" source="p3_init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_disp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_3" edge="1" parent="1" source="p3_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_input" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_4" edge="1" parent="1" source="p3_input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_click" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_5" edge="1" parent="1" source="p3_click" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_6" edge="1" parent="1" source="p3_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_dec1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_err1" edge="1" parent="1" source="p3_dec1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3_err1" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_loop1" edge="1" parent="1" source="p3_err1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p3_input" value="">
+          <mxGeometry relative="1" x="0.0012" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="438.5" />
+              <mxPoint x="780" y="438.5" />
+              <mxPoint x="780" y="322.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Information:&lt;br/&gt;Hash Password with SHA-256 &amp; Query Users" vertex="1">
+          <mxGeometry height="55" width="240" x="480" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_yes1" edge="1" parent="1" source="p3_dec1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_proc" value="Yes">
+          <mxGeometry relative="1" x="-0.3571" y="-21" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_dec2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine Whether Account&lt;br/&gt;Matches &amp; IsActive == 1?" vertex="1">
+          <mxGeometry height="80" width="240" x="480" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_7" edge="1" parent="1" source="p3_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_dec2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_err2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Error Message:&lt;br/&gt;&#39;Invalid username or password. Please try again.&#39;" vertex="1">
+          <mxGeometry height="50" width="270" x="802" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_err2" edge="1" parent="1" source="p3_dec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3_err2" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_loop2" edge="1" parent="1" source="p3_err2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p3_input" value="">
+          <mxGeometry relative="1" x="0.3547" as="geometry">
+            <Array as="points">
+              <mxPoint x="937" y="701.2" />
+              <mxPoint x="1090" y="701.2" />
+              <mxPoint x="1090" y="322.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_success" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result &amp; Set Session Context:&lt;br/&gt;Session.SetUser(user)" vertex="1">
+          <mxGeometry height="50" width="240" x="480" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_yes2" edge="1" parent="1" source="p3_dec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_success" value="Yes">
+          <mxGeometry relative="1" x="-0.3375" y="-25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_nav" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Hide LoginForm &amp; Navigate to MainForm" vertex="1">
+          <mxGeometry height="45" width="240" x="480" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_8" edge="1" parent="1" source="p3_success" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_nav" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="MainForm Dashboard Active" vertex="1">
+          <mxGeometry height="45" width="180" x="510" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_9" edge="1" parent="1" source="p3_nav" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_4" name="4. Book Catalog Management">
+    <mxGraphModel dx="1776" dy="983" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1600" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4_a_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 1: ADD NEW BOOK" vertex="1">
+          <mxGeometry height="35" width="300" x="120" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display BooksForm" vertex="1">
+          <mxGeometry height="40" width="200" x="170" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_in" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter ISBN, Title, Author, Category,&lt;br/&gt;Publisher, Year, Total &amp; Available Copies, Shelf" vertex="1">
+          <mxGeometry height="50" width="280" x="130" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Add Book&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="170" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_val" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Validate Input:&lt;br/&gt;Check non-empty &amp; Available &lt;= Total" vertex="1">
+          <mxGeometry height="45" width="240" x="150" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine if&lt;br/&gt;Input is Valid?" vertex="1">
+          <mxGeometry height="65" width="200" x="170" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Warning Message" vertex="1">
+          <mxGeometry height="40" width="180" x="26" y="517" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_dup" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Check Duplicate ISBN?" vertex="1">
+          <mxGeometry height="60" width="170" x="282" y="507" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Information:&lt;br/&gt;Execute Database.AddBook(book)" vertex="1">
+          <mxGeometry height="45" width="240" x="150" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result:&lt;br/&gt;&#39;Book added successfully!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="160" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_a_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Grid &amp; Clear Inputs" vertex="1">
+          <mxGeometry height="40" width="200" x="170" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_1" edge="1" parent="1" source="p4_a_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_2" edge="1" parent="1" source="p4_a_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_3" edge="1" parent="1" source="p4_a_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_4" edge="1" parent="1" source="p4_a_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_dec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_no" edge="1" parent="1" source="p4_a_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_err" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_yes" edge="1" parent="1" source="p4_a_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_dup" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="475.2" />
+              <mxPoint x="365" y="475.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_dup_no" edge="1" parent="1" source="p4_a_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_proc" value="Unique">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_dup_yes" edge="1" parent="1" source="p4_a_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_err" value="Duplicate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_err_back" edge="1" parent="1" source="p4_a_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4_a_in" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="91.3" y="517" />
+              <mxPoint x="91.3" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_5" edge="1" parent="1" source="p4_a_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_6" edge="1" parent="1" source="p4_a_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_a_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 2: UPDATE BOOK" vertex="1">
+          <mxGeometry height="35" width="300" x="530" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display BooksForm" vertex="1">
+          <mxGeometry height="40" width="200" x="580" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select Book Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="580" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_edit" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Edit Title, Author, Shelf, Copies" vertex="1">
+          <mxGeometry height="40" width="220" x="570" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Update Details&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="580" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_val" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Validate Permissions &amp; Inputs" vertex="1">
+          <mxGeometry height="45" width="220" x="570" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine if Valid?" vertex="1">
+          <mxGeometry height="65" width="200" x="580" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Error/Warning Message" vertex="1">
+          <mxGeometry height="40" width="180" x="461" y="539" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Information:&lt;br/&gt;Execute Database.UpdateBook(book)" vertex="1">
+          <mxGeometry height="45" width="240" x="560" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result:&lt;br/&gt;&#39;Book updated successfully!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="570" y="674" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_u_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh DataGridView" vertex="1">
+          <mxGeometry height="40" width="200" x="580" y="742" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_1" edge="1" parent="1" source="p4_u_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_2" edge="1" parent="1" source="p4_u_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_edit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_3" edge="1" parent="1" source="p4_u_edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_4" edge="1" parent="1" source="p4_u_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_5" edge="1" parent="1" source="p4_u_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_dec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_no" edge="1" parent="1" source="p4_u_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_err" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="516.7" />
+              <mxPoint x="560" y="516.7" />
+              <mxPoint x="560" y="500" />
+              <mxPoint x="550" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eu_yes" edge="1" parent="1" source="p4_u_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_proc" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_6" edge="1" parent="1" source="p4_u_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu_7" edge="1" parent="1" source="p4_u_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_u_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 3: DELETE BOOK (ADMIN)" vertex="1">
+          <mxGeometry height="35" width="300" x="930" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display BooksForm" vertex="1">
+          <mxGeometry height="40" width="200" x="980" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select Book Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="980" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Delete Book&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="980" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_perm" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Check Admin Role &amp; Selection?" vertex="1">
+          <mxGeometry height="60" width="220" x="970" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_conf" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Confirmation Prompt:&lt;br/&gt;&#39;Are you sure you want to delete?&#39;" vertex="1">
+          <mxGeometry height="50" width="240" x="960" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_dec2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="User Clicked Yes?" vertex="1">
+          <mxGeometry height="60" width="200" x="980" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Information:&lt;br/&gt;Execute Database.DeleteBook(id)" vertex="1">
+          <mxGeometry height="45" width="240" x="960" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Book deleted.&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="970" y="674" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_d_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Grid &amp; Clear Inputs" vertex="1">
+          <mxGeometry height="40" width="200" x="980" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_1" edge="1" parent="1" source="p4_d_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_2" edge="1" parent="1" source="p4_d_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_3" edge="1" parent="1" source="p4_d_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_perm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_perm_yes" edge="1" parent="1" source="p4_d_perm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_conf" value="Yes">
+          <mxGeometry relative="1" x="-0.3791" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed_4" edge="1" parent="1" source="p4_d_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_dec2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_conf_yes" edge="1" parent="1" source="p4_d_dec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_proc" value="Yes">
+          <mxGeometry relative="1" x="-0.377" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed_5" edge="1" parent="1" source="p4_d_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_6" edge="1" parent="1" source="p4_d_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_d_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" value="PROCESS 4: PRINT SPINE LABEL" vertex="1">
+          <mxGeometry height="35" width="300" x="1330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display BooksForm" vertex="1">
+          <mxGeometry height="40" width="200" x="1380" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select Book / Enter ISBN &amp; Title" vertex="1">
+          <mxGeometry height="40" width="240" x="1360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Print Spine Label&#39; Button" vertex="1">
+          <mxGeometry height="40" width="220" x="1370" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate ISBN &amp; Title Present?" vertex="1">
+          <mxGeometry height="60" width="220" x="1370" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_rend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Render High-Res Bitmap&lt;br/&gt;(University Header, Call No., ISBN)" vertex="1">
+          <mxGeometry height="50" width="260" x="1350" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_dlg" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display SaveFileDialog (PNG)" vertex="1">
+          <mxGeometry height="45" width="220" x="1370" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_save" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Save Bitmap Image to Disk" vertex="1">
+          <mxGeometry height="40" width="220" x="1370" y="588.5" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Spine Label saved.&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="1370" y="661" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_s_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Spine Label Ready" vertex="1">
+          <mxGeometry height="40" width="200" x="1380" y="726" as="geometry" />
+        </mxCell>
+        <mxCell id="es_1" edge="1" parent="1" source="p4_s_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_2" edge="1" parent="1" source="p4_s_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_3" edge="1" parent="1" source="p4_s_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_val_yes" edge="1" parent="1" source="p4_s_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_rend" value="Yes">
+          <mxGeometry relative="1" x="-0.3204" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="es_4" edge="1" parent="1" source="p4_s_rend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_dlg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_5" edge="1" parent="1" source="p4_s_dlg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_save" value="Save">
+          <mxGeometry relative="1" x="-0.2347" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="es_6" edge="1" parent="1" source="p4_s_save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_7" edge="1" parent="1" source="p4_s_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p4_s_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Validation Error" vertex="1">
+          <mxGeometry height="40" width="170" y="400" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_5" name="5. Student Self-Service Borrowing">
+    <mxGraphModel dx="1241" dy="687" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1200" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p5_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Start" vertex="1">
+          <mxGeometry height="45" width="240" x="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display BooksForm (Student Mode)&lt;br/&gt;Add/Update/Delete buttons hidden" vertex="1">
+          <mxGeometry height="50" width="260" x="470" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Student Selects Book from Catalog List" vertex="1">
+          <mxGeometry height="45" width="260" x="470" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_check" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine Whether AvailableCopies &gt; 0?" vertex="1">
+          <mxGeometry height="75" width="260" x="470" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_zero" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Disable Borrow Button&lt;br/&gt;Display: &#39;All Copies Checked Out&#39;" vertex="1">
+          <mxGeometry height="55" width="250" x="31" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_1" edge="1" parent="1" source="p5_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_disp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_2" edge="1" parent="1" source="p5_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_3" edge="1" parent="1" source="p5_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_check" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_no" edge="1" parent="1" source="p5_check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_zero" value="No (0 Copies)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_loop" edge="1" parent="1" source="p5_zero" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p5_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_enable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Enable &#39;Borrow [Book Title]&#39; Button" vertex="1">
+          <mxGeometry height="45" width="240" x="480" y="431" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_yes" edge="1" parent="1" source="p5_check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_enable" value="Yes (&gt;0 Copies)">
+          <mxGeometry relative="1" x="0.2" y="52" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Borrow Book&#39; Button" vertex="1">
+          <mxGeometry height="45" width="220" x="192" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_4" edge="1" parent="1" source="p5_enable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_modal" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Confirmation Modal:&lt;br/&gt;Title, Author, Shelf Location &amp; 14-day Due Date" vertex="1">
+          <mxGeometry height="55" width="280" x="460" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_5" edge="1" parent="1" source="p5_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_modal" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_dec_conf" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine User Confirmation:&lt;br/&gt;Confirm Borrow Request?" vertex="1">
+          <mxGeometry height="75" width="260" x="470" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_6" edge="1" parent="1" source="p5_modal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_dec_conf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_cancel" edge="1" parent="1" source="p5_dec_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="p5_sel" value="Cancel">
+          <mxGeometry relative="1" x="-0.2479" as="geometry">
+            <Array as="points">
+              <mxPoint x="825.8" y="667.5" />
+              <mxPoint x="825.8" y="257.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AhursAGeJtNL3aHLNSm8-1" edge="1" parent="1" source="p5_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="p5_dec_conf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Information:&lt;br/&gt;1. Retrieve Member ID from Student Email&lt;br/&gt;2. Execute Database.IssueBook(14 days)&lt;br/&gt;3. Deduct AvailableCopies in Books Table" vertex="1">
+          <mxGeometry height="65" width="300" x="450" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_conf_yes" edge="1" parent="1" source="p5_dec_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_proc" value="Confirm">
+          <mxGeometry relative="1" x="0.0244" y="32" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5_dec_res" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine Whether Loan&lt;br/&gt;Recorded Successfully?" vertex="1">
+          <mxGeometry height="75" width="260" x="470" y="847" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_7" edge="1" parent="1" source="p5_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_dec_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Warning: Borrow Failed Reason" vertex="1">
+          <mxGeometry height="45" width="260" x="780" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_fail" edge="1" parent="1" source="p5_dec_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_err" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_success" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result:&lt;br/&gt;&#39;Success! You have borrowed [Title]. Overdue Date: [Date]&#39;" vertex="1">
+          <mxGeometry height="55" width="300" x="450" y="969" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_success_yes" edge="1" parent="1" source="p5_dec_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_success" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Catalog &amp; Update Student Dashboard" vertex="1">
+          <mxGeometry height="45" width="280" x="460" y="1056" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_8" edge="1" parent="1" source="p5_success" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p5_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_6" name="6. Circulation Desk (Issue &amp; Return)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p6_title" value="PROCESS FLOWCHARTS: CIRCULATION DESK OPERATIONS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#334155;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_hdr" value="PROCESS 1: ISSUE BOOK (LOAN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="80" width="360" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_disp" value="Display BorrowReturnForm (Issue Tab)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="130" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_mem" value="Enter Member Code/Name &amp; Click &#39;Verify&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="190" y="190" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_mdec" value="Member Found in DB?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="230" y="255" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_merr" value="Display &#39;Member not found&#39; Error" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_myes" value="Display Verified Member Info" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="210" y="335" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_book" value="Enter ISBN/Title &amp; Click &#39;Verify&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="395" width="260" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_bdec" value="Book Found &amp; Copies &gt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="460" width="220" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_berr" value="Display &#39;Book not found / Zero copies&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="470" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_byes" value="Display Verified Book Info &amp; Shelf" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="545" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_due" value="Select Overdue Date &amp; Enter Notes" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="605" width="260" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_clk" value="Click &#39;Confirm &amp; Issue Book&#39; Button" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="670" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_proc" value="Process Information:&lt;br/&gt;1. Deduct 1 from Book AvailableCopies&lt;br/&gt;2. Insert into Transactions (Borrowed)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="180" y="730" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_res" value="Display Result: &#39;Book Borrowed Successfully!&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="190" y="805" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_i_end" value="Clear Verification &amp; Reload Active Loans" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="870" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_disp" target="p6_i_mem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_mem" target="p6_i_mdec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_m_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_mdec" target="p6_i_merr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_m_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_mdec" target="p6_i_myes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_myes" target="p6_i_book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_book" target="p6_i_bdec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_b_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_bdec" target="p6_i_berr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_b_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_bdec" target="p6_i_byes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_byes" target="p6_i_due">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_due" target="p6_i_clk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_clk" target="p6_i_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_proc" target="p6_i_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ei_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_i_res" target="p6_i_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_hdr" value="PROCESS 2: RETURN BOOK (CHECK-IN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="950" y="80" width="360" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_disp" value="Display BorrowReturnForm (Return Tab)&lt;br/&gt;Load Active Loans (Borrowed / Overdue)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="130" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_srch" value="Optional: Enter Search in txtReturnSearch" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="205" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_sel" value="Select Borrowed Book Record from Grid" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="270" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_pop" value="Auto-populate Transaction Code, Book,&lt;br/&gt;Member, Due Date into Summary Boxes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="335" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_notes" value="Optional: Enter Return Inspection Notes" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="410" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_clk" value="Click &#39;Process Return&#39; Button" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="475" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_dec" value="Determine Whether Loan&lt;br/&gt;is Selected (_selectedTrxId &gt; 0)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="540" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_err" value="Display Error: &#39;Please select a book&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="810" y="550" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_proc" value="Process Information:&lt;br/&gt;1. UPDATE Transactions: Status=&#39;Returned&#39;, ReturnDate=Now&lt;br/&gt;2. UPDATE Books: Increment AvailableCopies by 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="640" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_res" value="Display Result: &#39;Book return processed successfully!&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="725" width="300" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_r_end" value="Clear Return Fields &amp; Reload Active Loans" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="795" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="er_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_disp" target="p6_r_srch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_srch" target="p6_r_sel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_sel" target="p6_r_pop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_pop" target="p6_r_notes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_notes" target="p6_r_clk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_clk" target="p6_r_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_dec" target="p6_r_err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_dec" target="p6_r_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_proc" target="p6_r_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p6_r_res" target="p6_r_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_7" name="7. Member Management">
+    <mxGraphModel dx="1776" dy="983" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1300" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p7_a_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 1: REGISTER MEMBER" vertex="1">
+          <mxGeometry height="35" width="300" x="100" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display MembersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_in" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter Code (or click Generate), Full Name,&lt;br/&gt;Email, Phone, Address, Type, Status" vertex="1">
+          <mxGeometry height="50" width="280" x="110" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Add Member&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate: Code &amp; Full Name non-empty?" vertex="1">
+          <mxGeometry height="55" width="240" x="130" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_dup" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Check Duplicate Code in DB?" vertex="1">
+          <mxGeometry height="55" width="200" x="245" y="413" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Database.AddMember(member)" vertex="1">
+          <mxGeometry height="45" width="240" x="130" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Member registered!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="140" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_a_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Grid &amp; Clear Inputs" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="663" as="geometry" />
+        </mxCell>
+        <mxCell id="em_1" edge="1" parent="1" source="p7_a_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_2" edge="1" parent="1" source="p7_a_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_3" edge="1" parent="1" source="p7_a_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_val_no" edge="1" parent="1" source="p7_a_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_val_yes" edge="1" parent="1" source="p7_a_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_dup" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_dup_no" edge="1" parent="1" source="p7_a_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_proc" value="Unique">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_dup_yes" edge="1" parent="1" source="p7_a_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" value="Duplicate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_4" edge="1" parent="1" source="p7_a_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_5" edge="1" parent="1" source="p7_a_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_a_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 2: UPDATE MEMBER" vertex="1">
+          <mxGeometry height="35" width="300" x="470" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display MembersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select Member Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_edit" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Edit Full Name, Contact, Status" vertex="1">
+          <mxGeometry height="40" width="220" x="510" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Update Details&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate: Member Selected &amp; Valid?" vertex="1">
+          <mxGeometry height="55" width="220" x="635" y="398" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Database.UpdateMember()" vertex="1">
+          <mxGeometry height="45" width="240" x="500" y="501" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Member updated!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="510" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_u_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Members Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_1" edge="1" parent="1" source="p7_u_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_2" edge="1" parent="1" source="p7_u_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_edit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_3" edge="1" parent="1" source="p7_u_edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_4" edge="1" parent="1" source="p7_u_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_yes" edge="1" parent="1" source="p7_u_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_proc" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_5" edge="1" parent="1" source="p7_u_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emu_6" edge="1" parent="1" source="p7_u_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_u_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 3: DELETE MEMBER (ADMIN)" vertex="1">
+          <mxGeometry height="35" width="300" x="840" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display MembersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select Member Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Delete Member&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_perm" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Check Admin Role &amp; Selection?" vertex="1">
+          <mxGeometry height="55" width="220" x="1110" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_conf" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Confirmation Prompt" vertex="1">
+          <mxGeometry height="45" width="220" x="880" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_cdec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="User Clicked Yes?" vertex="1">
+          <mxGeometry height="55" width="200" x="890" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Database.DeleteMember()" vertex="1">
+          <mxGeometry height="45" width="240" x="870" y="552" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Member deleted.&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="880" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_d_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Grid &amp; Clear Inputs" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="707" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_1" edge="1" parent="1" source="p7_d_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_2" edge="1" parent="1" source="p7_d_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_3" edge="1" parent="1" source="p7_d_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_perm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_p_yes" edge="1" parent="1" source="p7_d_perm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_conf" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_4" edge="1" parent="1" source="p7_d_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_cdec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_c_yes" edge="1" parent="1" source="p7_d_cdec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_proc" value="Yes">
+          <mxGeometry relative="1" x="-0.1762" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="emd_5" edge="1" parent="1" source="p7_d_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_6" edge="1" parent="1" source="p7_d_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p7_d_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_8" name="8. Transaction History &amp; CSV Export">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1200" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p8_title" value="PROCESS FLOWCHART: TRANSACTION AUDIT &amp; CSV REPORT EXPORT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#334155;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="800" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_start" value="Start Audit &amp; History Inquiry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="510" y="90" width="220" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_disp" value="Display TransactionHistoryForm" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="510" y="160" width="220" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_rcheck" value="Determine Session Role:&lt;br/&gt;Is Current User Student?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="230" width="240" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_stud" value="Restricted Filter:&lt;br/&gt;Scope query to Student&#39;s MemberId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="315" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_staff" value="Global Filter:&lt;br/&gt;Scope query to All Library Records" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="750" y="315" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_start" target="p8_disp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_disp" target="p8_rcheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_s_yes" value="Yes (Student)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_rcheck" target="p8_stud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_s_no" value="No (Staff/Admin)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_rcheck" target="p8_staff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_in" value="Enter Search Keyword, Status (All, Borrowed, Overdue, Returned),&lt;br/&gt;and Optional Date Range (From - To)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="395" width="380" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_3a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_stud" target="p8_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_3b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_staff" target="p8_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_clk" value="Click &#39;Apply Filter&#39; Button (or Enter)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="475" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_in" target="p8_clk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_proc" value="Process Information:&lt;br/&gt;1. Call Database.UpdateOverdueStatuses()&lt;br/&gt;2. Query Transactions with Filters" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="535" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_clk" target="p8_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_grid" value="Display Matched Records in dgvHistory &amp;&lt;br/&gt;Calculate Summary Counters (Total, Borrowed, Overdue, Returned)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="615" width="360" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_proc" target="p8_grid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_clk" value="User Clicks &#39;Export to CSV&#39; Button" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="700" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_grid" target="p8_exp_clk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_val" value="Determine Whether Grid&lt;br/&gt;Has Data Rows (Count &gt; 0)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="765" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_clk" target="p8_exp_val">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_err" value="Display Notice: &#39;No data to export.&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="810" y="775" width="230" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_exp_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_val" target="p8_exp_err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_dlg" value="Display SaveFileDialog&lt;br/&gt;(Default: Circulation_Report_[Timestamp].csv)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="855" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_exp_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_val" target="p8_exp_dlg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_proc" value="Process Information via ReportExporter:&lt;br/&gt;Iterate visible columns, escape CSV values, write UTF-8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="930" width="340" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_9" value="Save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_dlg" target="p8_exp_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_exp_res" value="Display Result: &#39;Report exported successfully to [Path]&#39;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1005" width="320" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_proc" target="p8_exp_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_end" value="Export Completed" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1075" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eh_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" edge="1" parent="1" source="p8_exp_res" target="p8_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_9" name="9. User Management (Admin Only)">
+    <mxGraphModel dx="1776" dy="983" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1300" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p9_a_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 1: CREATE USER" vertex="1">
+          <mxGeometry height="35" width="300" x="100" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display UsersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_in" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter Username, Full Name, Email,&lt;br/&gt;Password, select Role &amp; Active" vertex="1">
+          <mxGeometry height="50" width="280" x="110" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Create Account&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate: Required Fields Non-Empty?" vertex="1">
+          <mxGeometry height="55" width="240" x="130" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Hash Password with SHA-256&lt;br/&gt;&amp; Execute Database.AddUser()" vertex="1">
+          <mxGeometry height="50" width="260" x="120" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;User created!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="140" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_a_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Users Grid &amp; Clear" vertex="1">
+          <mxGeometry height="40" width="200" x="150" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_1" edge="1" parent="1" source="p9_a_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_2" edge="1" parent="1" source="p9_a_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_3" edge="1" parent="1" source="p9_a_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_val_yes" edge="1" parent="1" source="p9_a_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_proc" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_4" edge="1" parent="1" source="p9_a_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_5" edge="1" parent="1" source="p9_a_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_a_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 2: UPDATE PROFILE" vertex="1">
+          <mxGeometry height="35" width="300" x="470" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display UsersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select User Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_edit" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Edit Full Name, Email, Role, Active" vertex="1">
+          <mxGeometry height="40" width="220" x="510" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Update Profile&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate: User Selected &amp; Name Non-Empty?" vertex="1">
+          <mxGeometry height="55" width="260" x="490" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Execute Database.UpdateUser()" vertex="1">
+          <mxGeometry height="45" width="240" x="500" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Profile updated!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="510" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_u_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Users Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="520" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_1" edge="1" parent="1" source="p9_u_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_2" edge="1" parent="1" source="p9_u_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_edit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_3" edge="1" parent="1" source="p9_u_edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_4" edge="1" parent="1" source="p9_u_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_yes" edge="1" parent="1" source="p9_u_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_proc" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_5" edge="1" parent="1" source="p9_u_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epu_6" edge="1" parent="1" source="p9_u_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_u_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 3: RESET PASSWORD" vertex="1">
+          <mxGeometry height="35" width="300" x="840" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display UsersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select User Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_in" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Enter New Password in txtPassword" vertex="1">
+          <mxGeometry height="40" width="220" x="880" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Reset Password&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_val" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Validate: New Password Non-Empty?" vertex="1">
+          <mxGeometry height="55" width="240" x="870" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Hash SHA-256 &amp; Reset Password" vertex="1">
+          <mxGeometry height="45" width="240" x="870" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Password reset!&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="880" y="543" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_p_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Clear Password Box" vertex="1">
+          <mxGeometry height="40" width="200" x="890" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_1" edge="1" parent="1" source="p9_p_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_2" edge="1" parent="1" source="p9_p_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_3" edge="1" parent="1" source="p9_p_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_4" edge="1" parent="1" source="p9_p_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_val" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_yes" edge="1" parent="1" source="p9_p_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_proc" value="Yes">
+          <mxGeometry relative="1" x="-0.2704" y="-21" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="epp_5" edge="1" parent="1" source="p9_p_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epp_6" edge="1" parent="1" source="p9_p_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_p_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#5b21b6;fontStyle=1;fontSize=11;" value="PROCESS 4: DELETE ACCOUNT" vertex="1">
+          <mxGeometry height="35" width="300" x="1210" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_disp" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display UsersForm" vertex="1">
+          <mxGeometry height="40" width="200" x="1260" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_sel" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Select User Row from Grid" vertex="1">
+          <mxGeometry height="40" width="200" x="1260" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_clk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Click &#39;Delete Account&#39; Button" vertex="1">
+          <mxGeometry height="40" width="200" x="1260" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_self" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Is Selected User Current Account?&lt;br/&gt;(Self-Delete Protection)" vertex="1">
+          <mxGeometry height="60" width="260" x="1499" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Warning: &#39;Cannot delete own account!&#39;" vertex="1">
+          <mxGeometry height="45" width="260" x="1169" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_conf" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Confirmation Prompt" vertex="1">
+          <mxGeometry height="40" width="220" x="1250" y="477.5" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process: Execute Database.DeleteUser()" vertex="1">
+          <mxGeometry height="45" width="240" x="1240" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_res" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Result: &#39;Account deleted.&#39;" vertex="1">
+          <mxGeometry height="45" width="220" x="1250" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_d_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Refresh Grid &amp; Clear Inputs" vertex="1">
+          <mxGeometry height="40" width="200" x="1260" y="756" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_1" edge="1" parent="1" source="p9_d_disp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_sel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_2" edge="1" parent="1" source="p9_d_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_clk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_3" edge="1" parent="1" source="p9_d_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_self" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_s_yes" edge="1" parent="1" source="p9_d_self" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_err" value="Yes (Blocked)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1336" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="epd_s_no" edge="1" parent="1" source="p9_d_self" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_conf" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1629" y="454.9" />
+              <mxPoint x="1360" y="454.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="epd_4" edge="1" parent="1" source="p9_d_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_proc" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_5" edge="1" parent="1" source="p9_d_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="epd_6" edge="1" parent="1" source="p9_d_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p9_d_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="diag_10" name="10. Sign Out &amp; Application Exit">
+    <mxGraphModel dx="1776" dy="983" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1100" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p10_start" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="User on MainForm Dashboard" vertex="1">
+          <mxGeometry height="45" width="240" x="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_choice" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Determine User Action" vertex="1">
+          <mxGeometry height="65" width="220" x="490" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_btn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="User Clicks &#39;Sign Out&#39; Button" vertex="1">
+          <mxGeometry height="45" width="240" x="87" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_close" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="User Clicks Window Close Button (X)" vertex="1">
+          <mxGeometry height="45" width="260" x="808" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_1" edge="1" parent="1" source="p10_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_choice" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_b" edge="1" parent="1" source="p10_choice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_btn" value="Sign Out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_c" edge="1" parent="1" source="p10_choice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_close" value="Window Close">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_prompt" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Display Confirmation Dialog:&lt;br/&gt;&#39;Are you sure you want to sign out?&#39;" vertex="1">
+          <mxGeometry height="50" width="260" x="77" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_2" edge="1" parent="1" source="p10_btn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_prompt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_pdec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="User Confirmed Sign Out?" vertex="1">
+          <mxGeometry height="65" width="220" x="36" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_3" edge="1" parent="1" source="p10_prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_pdec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_p_no" edge="1" parent="1" source="p10_pdec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p10_start" value="No">
+          <mxGeometry relative="1" x="0.0012" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="467.5" />
+              <mxPoint x="16" y="271.8" />
+              <mxPoint x="451.1" y="271.8" />
+              <mxPoint x="451.1" y="112.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p10_ret_ok" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Set DialogResult = DialogResult.OK&lt;br/&gt;and Close MainForm" vertex="1">
+          <mxGeometry height="50" width="260" x="16" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_p_yes" edge="1" parent="1" source="p10_pdec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_ret_ok" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_ret_cancel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Set DialogResult = DialogResult.Cancel&lt;br/&gt;and Close MainForm" vertex="1">
+          <mxGeometry height="50" width="260" x="808" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_4" edge="1" parent="1" source="p10_close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_ret_cancel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_eval_dlg" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;fontStyle=1;fontSize=11;" value="Evaluate DialogResult in LoginForm Execution Context" vertex="1">
+          <mxGeometry height="55" width="340" x="768" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_5a" edge="1" parent="1" source="p10_ret_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p10_eval_dlg" value="">
+          <mxGeometry relative="1" x="0.4612" as="geometry">
+            <Array as="points">
+              <mxPoint x="146" y="663.6" />
+              <mxPoint x="570" y="663.6" />
+              <mxPoint x="570" y="522.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ex_5b" edge="1" parent="1" source="p10_ret_cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_eval_dlg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_clean" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Process Clean Reset:&lt;br/&gt;1. Call Session.Clear()&lt;br/&gt;2. Clear txtUsername, txtPassword&lt;br/&gt;3. Reset chkShowPassword, lblError" vertex="1">
+          <mxGeometry height="65" width="280" x="200" y="719" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_dlg_ok" edge="1" parent="1" source="p10_eval_dlg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_clean" value="DialogResult == OK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_reshow" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#0284c7;fontColor=#ffffff;strokeColor=#0369a1;fontStyle=1;fontSize=11;" value="Call LoginForm.Show()&lt;br/&gt;Focus on txtUsername" vertex="1">
+          <mxGeometry height="45" width="220" x="230" y="829" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_6" edge="1" parent="1" source="p10_clean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_reshow" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Wait for New Authentication" vertex="1">
+          <mxGeometry height="45" width="220" x="230" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_7" edge="1" parent="1" source="p10_reshow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_wait" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_exit_proc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4f46e5;fontColor=#ffffff;strokeColor=#3730a3;fontStyle=1;fontSize=11;" value="Call LoginForm.Close()" vertex="1">
+          <mxGeometry height="45" width="200" x="838" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_dlg_cancel" edge="1" parent="1" source="p10_eval_dlg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_exit_proc" value="DialogResult == Cancel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p10_exit_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#e11d48;fontColor=#ffffff;strokeColor=#9f1239;fontStyle=1;fontSize=12;" value="Terminate Application Process" vertex="1">
+          <mxGeometry height="45" width="220" x="828" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ex_8" edge="1" parent="1" source="p10_exit_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;endArrow=classic;endFill=1;" target="p10_exit_term" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

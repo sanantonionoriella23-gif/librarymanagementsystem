@@ -1,21 +1,45 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace LibraryManagementSystem
 {
     public partial class MainForm : Form
     {
+        private enum AppView
+        {
+            Dashboard,
+            Books,
+            BorrowReturn,
+            Members,
+            History,
+            Users
+        }
+
+        private enum BorderSide
+        {
+            Top,
+            Bottom,
+            Right
+        }
+
+        private AppView _currentView = AppView.Dashboard;
+
         public MainForm()
         {
             InitializeComponent();
+            InitializeBooksView();
+            InitializeBorrowReturnView();
+            InitializeMembersView();
+            InitializeHistoryView();
+            InitializeUsersView();
             ApplyCustomStyling();
             WireNavigationEvents();
+
             Load += (s, e) =>
             {
                 ShowCurrentUser();
-                LoadDashboard();
+                ShowView(AppView.Dashboard);
             };
         }
 
@@ -26,13 +50,8 @@ namespace LibraryManagementSystem
             // Solid top bar styling with subtle bottom divider line
             pnlTopBar.BackColor = Color.White;
             pnlTopBar.BackgroundImage = null;
-            pnlTopBar.Paint += (s, e) =>
-            {
-                using (Pen pen = new Pen(Theme.BorderSubtle, 1))
-                {
-                    e.Graphics.DrawLine(pen, 0, pnlTopBar.Height - 1, pnlTopBar.Width, pnlTopBar.Height - 1);
-                }
-            };
+            lblPageTitle.UseMnemonic = false;
+            AttachBorderLine(pnlTopBar, BorderSide.Bottom);
 
             // Style refresh button with smooth hover effect
             btnRefreshStats.Cursor = Cursors.Hand;
@@ -42,20 +61,53 @@ namespace LibraryManagementSystem
             btnLogout.MouseEnter += (s, e) => btnLogout.BackColor = Color.FromArgb(254, 226, 226);
             btnLogout.MouseLeave += (s, e) => btnLogout.BackColor = Color.FromArgb(254, 242, 242);
 
-            pnlSidebar.Paint += (s, e) =>
+            AttachBorderLine(pnlSidebar, BorderSide.Right);
+            AttachBorderLine(pnlSidebarBottom, BorderSide.Right);
+        }
+
+        private static void AttachBorderLine(Control control, BorderSide side)
+        {
+            control.Paint += (s, e) =>
             {
                 using (Pen pen = new Pen(Theme.BorderSubtle, 1))
                 {
-                    e.Graphics.DrawLine(pen, pnlSidebar.Width - 1, 0, pnlSidebar.Width - 1, pnlSidebar.Height);
+                    switch (side)
+                    {
+                        case BorderSide.Top:
+                            e.Graphics.DrawLine(pen, 0, 0, control.Width, 0);
+                            break;
+                        case BorderSide.Bottom:
+                            e.Graphics.DrawLine(pen, 0, control.Height - 1, control.Width, control.Height - 1);
+                            break;
+                        case BorderSide.Right:
+                            e.Graphics.DrawLine(pen, control.Width - 1, 0, control.Width - 1, control.Height);
+                            break;
+                    }
                 }
             };
+        }
 
-            pnlSidebarBottom.Paint += (s, e) =>
+        private static Label CreateFieldLabel(string text, Point location, float fontSize = 8.5F)
+        {
+            return new Label
             {
-                using (Pen pen = new Pen(Theme.BorderSubtle, 1))
-                {
-                    e.Graphics.DrawLine(pen, pnlSidebarBottom.Width - 1, 0, pnlSidebarBottom.Width - 1, pnlSidebarBottom.Height);
-                }
+                AutoSize = true,
+                Font = new Font("Segoe UI", fontSize, FontStyle.Bold),
+                ForeColor = Color.FromArgb(43, 45, 66),
+                Location = location,
+                Text = text
+            };
+        }
+
+        private static TextBox CreateFieldTextBox(Point location, int width, int tabIndex, bool readOnly = false, float fontSize = 9F)
+        {
+            return new TextBox
+            {
+                Font = new Font("Segoe UI", fontSize),
+                Location = location,
+                ReadOnly = readOnly,
+                Size = new Size(width, 31),
+                TabIndex = tabIndex
             };
         }
 
@@ -64,7 +116,6 @@ namespace LibraryManagementSystem
             var user = Session.CurrentUser;
             if (user != null)
             {
-                // Header: Name followed by Refresh button (role badge hidden for clean solid header)
                 lblCurrentUser.Text = !string.IsNullOrWhiteSpace(user.FullName) ? user.FullName : user.Username;
                 lblUserRoleBadge.Visible = false;
 
@@ -73,12 +124,10 @@ namespace LibraryManagementSystem
                 btnMembers.Visible = Access.CanManageMembers(user.Role);
                 btnBorrowReturn.Visible = Access.CanIssueAndReturn(user.Role);
 
-                // Header titles hidden per user request; sidebar starts directly with navigation
                 pnlTopBar.Visible = true;
                 lblBrandTitle.Visible = false;
                 lblBrandSubtitle.Visible = false;
 
-                // Uniform button dimensions for clean visual hierarchy
                 Size navBtnSize = new Size(312, 48);
                 btnDashboard.Size = navBtnSize;
                 btnBooks.Size = navBtnSize;
@@ -95,7 +144,6 @@ namespace LibraryManagementSystem
                     btnHistory.Text = "My Borrowed Books";
                     secRecentActivity.Title = "My Borrowed Books & Overdue Dates";
 
-                    // Generous vertical spacing between navigation buttons
                     btnDashboard.Location = new Point(15, 25);
                     btnBooks.Location = new Point(15, 87);
                     btnHistory.Location = new Point(15, 149);
@@ -110,7 +158,6 @@ namespace LibraryManagementSystem
                     btnHistory.Text = "Transactions";
                     secRecentActivity.Title = "Circulation Activity & Recent Transactions";
 
-                    // Generous vertical spacing between navigation buttons
                     btnDashboard.Location = new Point(15, 25);
                     btnBooks.Location = new Point(15, 87);
                     btnBorrowReturn.Location = new Point(15, 149);
@@ -128,7 +175,6 @@ namespace LibraryManagementSystem
                     btnUsers.Text = "User Management";
                     secRecentActivity.Title = "Circulation Activity & Recent Transactions";
 
-                    // Generous vertical spacing between navigation buttons
                     btnDashboard.Location = new Point(15, 25);
                     btnBooks.Location = new Point(15, 87);
                     btnBorrowReturn.Location = new Point(15, 149);
@@ -155,8 +201,6 @@ namespace LibraryManagementSystem
 
             if (role == UserRole.User)
             {
-                // USER / STUDENT LAYOUT:
-                // Single sleek 4-column metric bar customized specifically for student self-service
                 tlpMetrics.ColumnCount = 4;
                 tlpMetrics.RowCount = 1;
                 tlpMetrics.Height = 115;
@@ -194,8 +238,6 @@ namespace LibraryManagementSystem
             }
             else if (role == UserRole.Librarian)
             {
-                // LIBRARIAN CIRCULATION DESK LAYOUT:
-                // 6 circulation & shelf management metrics (3x2)
                 tlpMetrics.ColumnCount = 3;
                 tlpMetrics.RowCount = 2;
                 tlpMetrics.Height = 235;
@@ -245,8 +287,6 @@ namespace LibraryManagementSystem
             }
             else
             {
-                // ADMIN INSTITUTIONAL OVERVIEW LAYOUT:
-                // 6 administrative metrics including System User Staff accounts (3x2)
                 tlpMetrics.ColumnCount = 3;
                 tlpMetrics.RowCount = 2;
                 tlpMetrics.Height = 235;
@@ -430,27 +470,143 @@ namespace LibraryManagementSystem
             }
         }
 
-        private void OpenModule(Form module)
+        private void ShowView(AppView view)
         {
-            Hide();
-            using (module)
+            var role = Session.CurrentUser?.Role ?? UserRole.User;
+
+            if (view == AppView.Members && !Access.CanManageMembers(role))
             {
-                module.ShowDialog();
+                MessageBox.Show("Access Denied: Only Library Personnel and Administrators can manage members.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-            Show();
-            LoadDashboard();
+            if (view == AppView.BorrowReturn && !Access.CanIssueAndReturn(role))
+            {
+                MessageBox.Show("Access Denied: Only Library Staff can operate the circulation desk.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (view == AppView.Users && !Access.CanManageUsers(role))
+            {
+                MessageBox.Show("Access Denied: Only Administrators can access User Account Management.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            _currentView = view;
+
+            pnlContent.SuspendLayout();
+            pnlDashboardView.Visible = view == AppView.Dashboard;
+            pnlBooksView.Visible = view == AppView.Books;
+            pnlBorrowReturnView.Visible = view == AppView.BorrowReturn;
+            pnlMembersView.Visible = view == AppView.Members;
+            pnlHistoryView.Visible = view == AppView.History;
+            pnlUsersView.Visible = view == AppView.Users;
+
+            switch (view)
+            {
+                case AppView.Dashboard:
+                    pnlDashboardView.BringToFront();
+                    break;
+                case AppView.Books:
+                    pnlBooksView.BringToFront();
+                    break;
+                case AppView.BorrowReturn:
+                    pnlBorrowReturnView.BringToFront();
+                    break;
+                case AppView.Members:
+                    pnlMembersView.BringToFront();
+                    break;
+                case AppView.History:
+                    pnlHistoryView.BringToFront();
+                    break;
+                case AppView.Users:
+                    pnlUsersView.BringToFront();
+                    break;
+            }
+            pnlContent.ResumeLayout(true);
+
+            UpdatePageTitle(view, role);
+            UpdateSidebarHighlight(view);
+            RefreshCurrentView();
+        }
+
+        private void UpdatePageTitle(AppView view, UserRole role)
+        {
+            lblPageTitle.Text = view switch
+            {
+                AppView.Dashboard => role switch
+                {
+                    UserRole.User => "Student Library Portal",
+                    UserRole.Librarian => "Circulation & Catalog Dashboard",
+                    _ => "System Administrator Dashboard"
+                },
+                AppView.Books => role == UserRole.User ? "Borrow Books" : "Books Catalog",
+                AppView.BorrowReturn => "Borrow & Return",
+                AppView.Members => "Members & Digital ID Badges",
+                AppView.History => role == UserRole.User ? "My Borrowed Books" : "Circulation History & Audit Trail",
+                AppView.Users => "User Account Management (Admin Only)",
+                _ => "Dashboard"
+            };
+        }
+
+        private void UpdateSidebarHighlight(AppView activeView)
+        {
+            var navButtons = new (AppView View, Button Button)[]
+            {
+                (AppView.Dashboard, btnDashboard),
+                (AppView.Books, btnBooks),
+                (AppView.BorrowReturn, btnBorrowReturn),
+                (AppView.Members, btnMembers),
+                (AppView.History, btnHistory),
+                (AppView.Users, btnUsers)
+            };
+
+            foreach (var (view, btn) in navButtons)
+            {
+                bool isActive = view == activeView;
+                btn.UseVisualStyleBackColor = false;
+                btn.BackColor = isActive ? Theme.PrimaryLight : Color.White;
+                btn.ForeColor = isActive ? Theme.PrimaryDark : Color.FromArgb(30, 41, 59);
+            }
+        }
+
+        private void RefreshCurrentView()
+        {
+            switch (_currentView)
+            {
+                case AppView.Dashboard:
+                    LoadDashboard();
+                    break;
+                case AppView.Books:
+                    EnsureBookCategoriesLoaded();
+                    ApplyBooksRolePermissions();
+                    LoadBooks();
+                    break;
+                case AppView.BorrowReturn:
+                    UpdateDueDatePreview();
+                    LoadActiveLoans();
+                    break;
+                case AppView.Members:
+                    ApplyMembersRolePermissions();
+                    LoadMembers();
+                    break;
+                case AppView.History:
+                    LoadHistory();
+                    break;
+                case AppView.Users:
+                    LoadUsers();
+                    break;
+            }
         }
 
         private void WireNavigationEvents()
         {
-            btnDashboard.Click += (s, e) => LoadDashboard();
+            btnDashboard.Click += (s, e) => ShowView(AppView.Dashboard);
             btnBooks.Click += BtnBooks_Click;
             btnMembers.Click += BtnMembers_Click;
             btnBorrowReturn.Click += BtnBorrowReturn_Click;
             btnHistory.Click += BtnHistory_Click;
             btnUsers.Click += BtnUsers_Click;
             btnLogout.Click += BtnLogout_Click;
-            btnRefreshStats.Click += (s, e) => LoadDashboard();
+            btnRefreshStats.Click += (s, e) => RefreshCurrentView();
 
             // Interactive card navigation based on role
             cardTotalBooks.Click += (s, e) =>
@@ -483,42 +639,27 @@ namespace LibraryManagementSystem
 
         private void BtnBooks_Click(object? sender, EventArgs e)
         {
-            OpenModule(new BooksForm());
+            ShowView(AppView.Books);
         }
 
         private void BtnMembers_Click(object? sender, EventArgs e)
         {
-            if (!Access.CanManageMembers(Session.CurrentUser?.Role ?? UserRole.User))
-            {
-                MessageBox.Show("Access Denied: Only Library Personnel and Administrators can manage members.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            OpenModule(new MembersForm());
+            ShowView(AppView.Members);
         }
 
         private void BtnBorrowReturn_Click(object? sender, EventArgs e)
         {
-            if (!Access.CanIssueAndReturn(Session.CurrentUser?.Role ?? UserRole.User))
-            {
-                MessageBox.Show("Access Denied: Only Library Staff can operate the circulation desk.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            OpenModule(new BorrowReturnForm());
+            ShowView(AppView.BorrowReturn);
         }
 
         private void BtnHistory_Click(object? sender, EventArgs e)
         {
-            OpenModule(new TransactionHistoryForm());
+            ShowView(AppView.History);
         }
 
         private void BtnUsers_Click(object? sender, EventArgs e)
         {
-            if (!Access.CanManageUsers(Session.CurrentUser?.Role ?? UserRole.User))
-            {
-                MessageBox.Show("Access Denied: Only Administrators can access User Account Management.", "Security Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            OpenModule(new UsersForm());
+            ShowView(AppView.Users);
         }
 
         private void BtnLogout_Click(object? sender, EventArgs e)
@@ -528,11 +669,6 @@ namespace LibraryManagementSystem
                 DialogResult = DialogResult.OK;
                 Close();
             }
-        }
-
-        private void cardTotalBooks_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

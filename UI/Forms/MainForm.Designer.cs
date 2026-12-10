@@ -19,6 +19,7 @@ namespace LibraryManagementSystem
         private System.Windows.Forms.Label lblCurrentUser;
         private System.Windows.Forms.Label lblUserRoleBadge;
         private System.Windows.Forms.Panel pnlContent;
+        private System.Windows.Forms.Panel pnlDashboardView;
         private System.Windows.Forms.TableLayoutPanel tlpMetrics;
         private LibraryManagementSystem.CardButton cardTotalBooks;
         private LibraryManagementSystem.CardButton cardAvailableBooks;
@@ -58,6 +59,7 @@ namespace LibraryManagementSystem
             lblPageTitle = new Label();
             lblUserRoleBadge = new Label();
             pnlContent = new Panel();
+            pnlDashboardView = new Panel();
             secRecentActivity = new SectionBox();
             dgvRecent = new DataGridView();
             tlpMetrics = new TableLayoutPanel();
@@ -71,6 +73,7 @@ namespace LibraryManagementSystem
             pnlSidebarBottom.SuspendLayout();
             pnlTopBar.SuspendLayout();
             pnlContent.SuspendLayout();
+            pnlDashboardView.SuspendLayout();
             secRecentActivity.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRecent).BeginInit();
             tlpMetrics.SuspendLayout();
@@ -322,18 +325,31 @@ namespace LibraryManagementSystem
             // 
             // pnlContent
             // 
-            pnlContent.AutoScroll = true;
+            pnlContent.AutoScroll = false;
             pnlContent.BackgroundImage = Properties.Resources.lib;
             pnlContent.BackgroundImageLayout = ImageLayout.Stretch;
-            pnlContent.Controls.Add(secRecentActivity);
-            pnlContent.Controls.Add(tlpMetrics);
+            pnlContent.Controls.Add(pnlDashboardView);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(343, 72);
             pnlContent.Margin = new Padding(4, 5, 4, 5);
             pnlContent.Name = "pnlContent";
-            pnlContent.Padding = new Padding(34, 25, 34, 30);
+            pnlContent.Padding = new Padding(0);
             pnlContent.Size = new Size(1371, 1098);
             pnlContent.TabIndex = 2;
+            // 
+            // pnlDashboardView
+            // 
+            pnlDashboardView.AutoScroll = true;
+            pnlDashboardView.BackColor = Color.Transparent;
+            pnlDashboardView.Controls.Add(secRecentActivity);
+            pnlDashboardView.Controls.Add(tlpMetrics);
+            pnlDashboardView.Dock = DockStyle.Fill;
+            pnlDashboardView.Location = new Point(0, 0);
+            pnlDashboardView.Margin = new Padding(0);
+            pnlDashboardView.Name = "pnlDashboardView";
+            pnlDashboardView.Padding = new Padding(34, 25, 34, 30);
+            pnlDashboardView.Size = new Size(1371, 1098);
+            pnlDashboardView.TabIndex = 0;
             // 
             // secRecentActivity
             // 
@@ -504,6 +520,7 @@ namespace LibraryManagementSystem
             pnlTopBar.ResumeLayout(false);
             pnlTopBar.PerformLayout();
             pnlContent.ResumeLayout(false);
+            pnlDashboardView.ResumeLayout(false);
             secRecentActivity.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvRecent).EndInit();
             tlpMetrics.ResumeLayout(false);
