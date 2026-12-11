@@ -7,6 +7,8 @@ namespace LibraryManagementSystem
     partial class MainForm
     {
         private int _selectedUserId = 0;
+        private string _selectedUsername = string.Empty;
+        private bool _suppressUserSelectionChanged = false;
 
         private BufferedPanel pnlUsersView = null!;
         private DataGridView dgvUsers = null!;
@@ -41,6 +43,7 @@ namespace LibraryManagementSystem
                 Dock = DockStyle.Fill,
                 ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize,
                 Name = "dgvUsers",
+                ReadOnly = true,
                 RowHeadersWidth = 62,
                 TabIndex = 0
             };
@@ -194,7 +197,17 @@ namespace LibraryManagementSystem
             // Wire Users events
             dgvUsers.SelectionChanged += (s, e) =>
             {
-                if (dgvUsers.CurrentRow != null && dgvUsers.CurrentRow.DataBoundItem is User user)
+                if (_suppressUserSelectionChanged) return;
+                var row = dgvUsers.SelectedRows.Count > 0 ? dgvUsers.SelectedRows[0] : dgvUsers.CurrentRow;
+                if (row != null && row.DataBoundItem is User user)
+                {
+                    PopulateUserFields(user);
+                }
+            };
+            dgvUsers.CellClick += (s, e) =>
+            {
+                if (_suppressUserSelectionChanged || e.RowIndex < 0) return;
+                if (dgvUsers.Rows[e.RowIndex].DataBoundItem is User user)
                 {
                     PopulateUserFields(user);
                 }
@@ -210,49 +223,94 @@ namespace LibraryManagementSystem
         {
             try
             {
+                int targetUserId = _selectedUserId;
                 var list = Database.GetUsers();
-                BindGrid(dgvUsers, list, () =>
+
+                _suppressUserSelectionChanged = true;
+                try
                 {
-                    foreach (DataGridViewColumn col in dgvUsers.Columns)
+                    BindGrid(dgvUsers, list, () =>
                     {
-                        string prop = col.DataPropertyName ?? col.Name ?? "";
-                        if (string.Equals(prop, "PasswordHash", StringComparison.OrdinalIgnoreCase) ||
-                            string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
+                        foreach (DataGridViewColumn col in dgvUsers.Columns)
                         {
-                            col.Visible = false;
+                            string prop = col.DataPropertyName ?? col.Name ?? "";
+                            if (string.Equals(prop, "PasswordHash", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.Visible = false;
+                            }
+                            else if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "ID";
+                                col.FillWeight = 40;
+                            }
+                            else if (string.Equals(prop, "Username", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "Username";
+                                col.FillWeight = 95;
+                            }
+                            else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "Full Name";
+                                col.FillWeight = 155;
+                            }
+                            else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "Email";
+                                col.FillWeight = 155;
+                            }
+                            else if (string.Equals(prop, "Role", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "Role";
+                                col.FillWeight = 80;
+                            }
+                            else if (string.Equals(prop, "IsActive", StringComparison.OrdinalIgnoreCase))
+                            {
+                                col.HeaderText = "Active";
+                                col.FillWeight = 60;
+                            }
                         }
-                        else if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
+                    });
+
+                    dgvUsers.ClearSelection();
+                    dgvUsers.CurrentCell = null;
+
+                    if (targetUserId > 0)
+                    {
+                        bool found = false;
+                        foreach (DataGridViewRow row in dgvUsers.Rows)
                         {
-                            col.HeaderText = "ID";
-                            col.FillWeight = 40;
+                            if (row.DataBoundItem is User u && u.Id == targetUserId)
+                            {
+                                row.Selected = true;
+                                foreach (DataGridViewCell cell in row.Cells)
+                                {
+                                    if (cell.Visible)
+                                    {
+                                        dgvUsers.CurrentCell = cell;
+                                        break;
+                                    }
+                                }
+                                PopulateUserFields(u);
+                                found = true;
+                                break;
+                            }
                         }
-                        else if (string.Equals(prop, "Username", StringComparison.OrdinalIgnoreCase))
+
+                        if (!found)
                         {
-                            col.HeaderText = "Username";
-                            col.FillWeight = 95;
-                        }
-                        else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
-                        {
-                            col.HeaderText = "Full Name";
-                            col.FillWeight = 155;
-                        }
-                        else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
-                        {
-                            col.HeaderText = "Email";
-                            col.FillWeight = 155;
-                        }
-                        else if (string.Equals(prop, "Role", StringComparison.OrdinalIgnoreCase))
-                        {
-                            col.HeaderText = "Role";
-                            col.FillWeight = 80;
-                        }
-                        else if (string.Equals(prop, "IsActive", StringComparison.OrdinalIgnoreCase))
-                        {
-                            col.HeaderText = "Active";
-                            col.FillWeight = 60;
+                            ClearUserFields();
                         }
                     }
-                });
+                    else
+                    {
+                        ClearUserFields();
+                    }
+                }
+                finally
+                {
+                    _suppressUserSelectionChanged = false;
+                }
             }
             catch (Exception ex)
             {
@@ -263,12 +321,13 @@ namespace LibraryManagementSystem
         private void PopulateUserFields(User user)
         {
             _selectedUserId = user.Id;
+            _selectedUsername = user.Username;
+            txtUserUsername.ReadOnly = false;
             txtUserUsername.Text = user.Username;
             txtUserFullName.Text = user.FullName;
             txtUserEmail.Text = user.Email;
             chkUserIsActive.Checked = user.IsActive;
 
-            txtUserUsername.ReadOnly = true;
             txtUserPassword.Clear();
 
             string roleStr = user.Role.ToString();
@@ -278,7 +337,21 @@ namespace LibraryManagementSystem
         private void ClearUserFields()
         {
             _selectedUserId = 0;
-            dgvUsers?.ClearSelection();
+            _selectedUsername = string.Empty;
+            if (dgvUsers != null)
+            {
+                bool prevSuppress = _suppressUserSelectionChanged;
+                _suppressUserSelectionChanged = true;
+                try
+                {
+                    dgvUsers.ClearSelection();
+                    dgvUsers.CurrentCell = null;
+                }
+                finally
+                {
+                    _suppressUserSelectionChanged = prevSuppress;
+                }
+            }
             txtUserUsername.ReadOnly = false;
             txtUserUsername.Clear();
             txtUserFullName.Clear();
@@ -315,6 +388,13 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            if (Database.UsernameExists(username))
+            {
+                MessageBox.Show($"Username '{username}' is already in use. Please choose a different username.", "Duplicate Username", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserUsername.Focus();
+                return;
+            }
+
             UserRole role = Enum.TryParse<UserRole>(cmbUserRole.SelectedItem?.ToString(), out var r) ? r : UserRole.User;
 
             var user = new User
@@ -329,8 +409,8 @@ namespace LibraryManagementSystem
             if (Database.AddUser(user, password))
             {
                 MessageBox.Show($"User '{username}' created successfully as {role}!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadUsers();
                 ClearUserFields();
+                LoadUsers();
             }
             else
             {
@@ -346,6 +426,14 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            string username = txtUserUsername.Text.Trim();
+            if (string.IsNullOrEmpty(username))
+            {
+                MessageBox.Show("Username cannot be empty.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserUsername.Focus();
+                return;
+            }
+
             string fullName = txtUserFullName.Text.Trim();
             if (string.IsNullOrEmpty(fullName))
             {
@@ -354,12 +442,36 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            if (Database.UsernameExists(username, _selectedUserId))
+            {
+                MessageBox.Show($"Username '{username}' is already in use by another account.", "Duplicate Username", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUserUsername.Focus();
+                return;
+            }
+
             UserRole role = Enum.TryParse<UserRole>(cmbUserRole.SelectedItem?.ToString(), out var r) ? r : UserRole.User;
+
+            if (_selectedUserId == Session.CurrentUser?.Id)
+            {
+                if (!chkUserIsActive.Checked)
+                {
+                    MessageBox.Show("You cannot deactivate your own currently logged-in account.", "Operation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    chkUserIsActive.Checked = true;
+                    return;
+                }
+
+                if (role != UserRole.Admin)
+                {
+                    MessageBox.Show("You cannot change the role of your own currently logged-in Admin account.", "Operation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cmbUserRole.SelectedItem = UserRole.Admin.ToString();
+                    return;
+                }
+            }
 
             var user = new User
             {
                 Id = _selectedUserId,
-                Username = txtUserUsername.Text.Trim(),
+                Username = username,
                 FullName = fullName,
                 Email = txtUserEmail.Text.Trim(),
                 Role = role,
@@ -368,6 +480,17 @@ namespace LibraryManagementSystem
 
             if (Database.UpdateUser(user))
             {
+                _selectedUsername = user.Username;
+                if (Session.CurrentUser != null && Session.CurrentUser.Id == user.Id)
+                {
+                    Session.CurrentUser.Username = user.Username;
+                    Session.CurrentUser.FullName = user.FullName;
+                    Session.CurrentUser.Email = user.Email;
+                    Session.CurrentUser.Role = user.Role;
+                    Session.CurrentUser.IsActive = user.IsActive;
+                    ShowCurrentUser();
+                }
+
                 MessageBox.Show("User profile updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadUsers();
             }
@@ -393,9 +516,21 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            string targetUsername = string.IsNullOrWhiteSpace(_selectedUsername) ? txtUserUsername.Text.Trim() : _selectedUsername;
+
             if (Database.ResetUserPassword(_selectedUserId, newPassword))
             {
-                MessageBox.Show($"Password for '{txtUserUsername.Text}' has been reset successfully!", "Password Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (Session.CurrentUser != null && Session.CurrentUser.Id == _selectedUserId)
+                {
+                    Session.CurrentUser.PasswordHash = newPassword;
+                }
+
+                if (dgvUsers?.CurrentRow?.DataBoundItem is User rowUser && rowUser.Id == _selectedUserId)
+                {
+                    rowUser.PasswordHash = newPassword;
+                }
+
+                MessageBox.Show($"Password for '{targetUsername}' has been reset successfully!", "Password Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtUserPassword.Clear();
             }
             else
@@ -412,6 +547,8 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            string targetUsername = string.IsNullOrWhiteSpace(_selectedUsername) ? txtUserUsername.Text.Trim() : _selectedUsername;
+
             if (_selectedUserId == Session.CurrentUser?.Id)
             {
                 MessageBox.Show("You cannot delete your own currently logged-in account.", "Operation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -422,21 +559,21 @@ namespace LibraryManagementSystem
             if (txCount > 0)
             {
                 MessageBox.Show(
-                    $"Cannot delete account '{txtUserUsername.Text}' because it is referenced by {txCount} circulation transaction(s) in the audit trail.\n\nTo revoke access without removing history, uncheck 'Account Active & Enabled' and click Update User.",
+                    $"Cannot delete account '{targetUsername}' because it is referenced by {txCount} circulation transaction(s) in the audit trail.\n\nTo revoke access without removing history, uncheck 'Account Active & Enabled' and click Update User.",
                     "Deletion Blocked",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
             }
 
-            if (MessageBox.Show($"Are you sure you want to permanently delete account '{txtUserUsername.Text}'?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show($"Are you sure you want to permanently delete account '{targetUsername}'?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 var (success, message) = Database.TryDeleteUser(_selectedUserId);
                 if (success)
                 {
                     MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadUsers();
                     ClearUserFields();
+                    LoadUsers();
                 }
                 else
                 {

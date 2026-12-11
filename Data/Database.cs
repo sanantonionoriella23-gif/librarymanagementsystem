@@ -176,24 +176,67 @@ namespace LibraryManagementSystem
             return list;
         }
 
+        private static bool UsernameExistsInternal(SqliteConnection conn, string cleanUsername, int? excludeUserId = null)
+        {
+            using (var cmd = conn.CreateCommand())
+            {
+                if (excludeUserId.HasValue && excludeUserId.Value > 0)
+                {
+                    cmd.CommandText = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username) AND Id <> @ExcludeId;";
+                    cmd.Parameters.AddWithValue("@ExcludeId", excludeUserId.Value);
+                }
+                else
+                {
+                    cmd.CommandText = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username);";
+                }
+                cmd.Parameters.AddWithValue("@Username", cleanUsername);
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
+        public static bool UsernameExists(string username, int? excludeUserId = null)
+        {
+            string clean = username?.Trim() ?? "";
+            if (string.IsNullOrEmpty(clean)) return false;
+
+            using (var conn = GetConnection())
+            {
+                return UsernameExistsInternal(conn, clean, excludeUserId);
+            }
+        }
+
         public static bool AddUser(User user, string plainPassword)
         {
+            string username = user.Username?.Trim() ?? "";
+            string fullName = user.FullName?.Trim() ?? "";
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(fullName) || string.IsNullOrEmpty(plainPassword))
+            {
+                return false;
+            }
+
             try
             {
                 using (var conn = GetConnection())
-                using (var cmd = conn.CreateCommand())
                 {
-                    cmd.CommandText = @"
-                        INSERT INTO Users (Username, PasswordHash, FullName, Email, Role, IsActive)
-                        VALUES (@Username, @PasswordHash, @FullName, @Email, @Role, @IsActive);";
-                    cmd.Parameters.AddWithValue("@Username", user.Username.Trim());
-                    cmd.Parameters.AddWithValue("@PasswordHash", plainPassword);
-                    cmd.Parameters.AddWithValue("@FullName", user.FullName.Trim());
-                    cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
-                    cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
-                    cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
+                    if (UsernameExistsInternal(conn, username))
+                    {
+                        return false;
+                    }
 
-                    return cmd.ExecuteNonQuery() > 0;
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            INSERT INTO Users (Username, PasswordHash, FullName, Email, Role, IsActive)
+                            VALUES (@Username, @PasswordHash, @FullName, @Email, @Role, @IsActive);";
+                        cmd.Parameters.AddWithValue("@Username", username);
+                        cmd.Parameters.AddWithValue("@PasswordHash", plainPassword);
+                        cmd.Parameters.AddWithValue("@FullName", fullName);
+                        cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
+                        cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
+                        cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
+
+                        return cmd.ExecuteNonQuery() > 0;
+                    }
                 }
             }
             catch (SqliteException)
@@ -204,32 +247,66 @@ namespace LibraryManagementSystem
 
         public static bool UpdateUser(User user)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            string username = user.Username?.Trim() ?? "";
+            string fullName = user.FullName?.Trim() ?? "";
+            if (user.Id <= 0 || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(fullName))
             {
-                cmd.CommandText = @"
-                    UPDATE Users 
-                    SET FullName = @FullName, Email = @Email, Role = @Role, IsActive = @IsActive
-                    WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", user.Id);
-                cmd.Parameters.AddWithValue("@FullName", user.FullName.Trim());
-                cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
-                cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
+                return false;
+            }
 
-                return cmd.ExecuteNonQuery() > 0;
+            try
+            {
+                using (var conn = GetConnection())
+                {
+                    if (UsernameExistsInternal(conn, username, user.Id))
+                    {
+                        return false;
+                    }
+
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            UPDATE Users 
+                            SET Username = @Username, FullName = @FullName, Email = @Email, Role = @Role, IsActive = @IsActive
+                            WHERE Id = @Id;";
+                        cmd.Parameters.AddWithValue("@Id", user.Id);
+                        cmd.Parameters.AddWithValue("@Username", username);
+                        cmd.Parameters.AddWithValue("@FullName", fullName);
+                        cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
+                        cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
+                        cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
+
+                        return cmd.ExecuteNonQuery() > 0;
+                    }
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
         public static bool ResetUserPassword(int userId, string newPassword)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            if (userId <= 0 || string.IsNullOrEmpty(newPassword))
             {
-                cmd.CommandText = "UPDATE Users SET PasswordHash = @Password WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", userId);
-                cmd.Parameters.AddWithValue("@Password", newPassword);
-                return cmd.ExecuteNonQuery() > 0;
+                return false;
+            }
+
+            try
+            {
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = "UPDATE Users SET PasswordHash = @Password WHERE Id = @Id;";
+                    cmd.Parameters.AddWithValue("@Id", userId);
+                    cmd.Parameters.AddWithValue("@Password", newPassword);
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
