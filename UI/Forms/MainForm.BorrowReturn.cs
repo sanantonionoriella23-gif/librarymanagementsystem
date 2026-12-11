@@ -10,10 +10,14 @@ namespace LibraryManagementSystem
         private Member? _verifiedMember = null;
         private Book? _verifiedBook = null;
         private int _selectedReturnTrxId = 0;
+        private bool _isReturnTabActive = false;
 
-        private Panel pnlBorrowReturnView = null!;
-        private TabControl tabCirculation = null!;
-        private TabPage tabIssue = null!;
+        private BufferedPanel pnlBorrowReturnView = null!;
+        private BufferedPanel pnlCirculationTabs = null!;
+        private Button btnTabBorrow = null!;
+        private Button btnTabReturn = null!;
+        private BufferedPanel pnlCirculationBody = null!;
+        private BufferedPanel pnlBorrowTab = null!;
         private SectionBox secIssue = null!;
         private TextBox txtIssueMemberCode = null!;
         private Button btnFindMember = null!;
@@ -26,7 +30,8 @@ namespace LibraryManagementSystem
         private TextBox txtIssueNotes = null!;
         private Button btnIssueConfirm = null!;
 
-        private TabPage tabReturn = null!;
+        private BufferedPanel pnlReturnTab = null!;
+        private Label lblReturnSearchRef = null!;
         private TextBox txtReturnSearch = null!;
         private DataGridView dgvActiveLoans = null!;
         private SectionBox secReturnDetails = null!;
@@ -39,52 +44,66 @@ namespace LibraryManagementSystem
 
         private void InitializeBorrowReturnView()
         {
-            pnlBorrowReturnView = new Panel
+            pnlBorrowReturnView = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Size = new Size(1371, 1098),
-                BackColor = Color.Transparent,
+                BackColor = Theme.Background,
                 Visible = false,
                 Name = "pnlBorrowReturnView"
             };
 
-            tabCirculation = new TabControl
+            pnlCirculationTabs = new BufferedPanel
+            {
+                Dock = DockStyle.Top,
+                Size = new Size(1371, 68),
+                BackColor = Color.White,
+                Name = "pnlCirculationTabs"
+            };
+            AttachBorderLine(pnlCirculationTabs, BorderSide.Bottom);
+
+            btnTabBorrow = CreateCirculationTabButton("Borrow Book", new Point(24, 10), 0);
+            btnTabReturn = CreateCirculationTabButton("Return Book", new Point(256, 10), 1);
+
+            pnlCirculationTabs.Controls.Add(btnTabReturn);
+            pnlCirculationTabs.Controls.Add(btnTabBorrow);
+
+            pnlCirculationBody = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                Name = "tabCirculation"
+                BackColor = Theme.Background,
+                Name = "pnlCirculationBody"
             };
 
-            // Tab 1: Borrow Book
-            tabIssue = new TabPage
+            // View 1: Borrow Book
+            pnlBorrowTab = new BufferedPanel
             {
-                BackColor = Color.FromArgb(255, 247, 250),
-                BackgroundImage = Properties.Resources.lib,
-                BackgroundImageLayout = ImageLayout.Stretch,
+                Dock = DockStyle.Fill,
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop,
                 AutoScroll = true,
                 Padding = new Padding(24),
-                Text = "  Borrow Book  ",
-                Name = "tabIssue"
+                Name = "pnlBorrowTab"
             };
 
             secIssue = new SectionBox
             {
-                BackColor = Color.Transparent,
+                BackColor = Color.White,
                 BorderRadius = 12,
                 HeaderColor = Color.FromArgb(233, 30, 99),
                 Location = new Point(160, 28),
-                Padding = new Padding(34, 83, 34, 40),
+                Padding = new Padding(34, 60, 34, 30),
                 ShowHeaderBar = true,
-                Size = new Size(1043, 933),
+                Size = new Size(1043, 790),
                 Title = "Borrow Book to Registered Member",
                 Name = "secIssue"
             };
 
-            var lblIssueMember = CreateFieldLabel("Member Code or Name:", new Point(43, 80), 9F);
+            var lblIssueMember = CreateFieldLabel("Member Code or Name:", new Point(43, 75), 9F);
             txtIssueMemberCode = new TextBox
             {
                 Font = new Font("Segoe UI", 10F),
-                Location = new Point(43, 117),
+                Location = new Point(43, 108),
                 PlaceholderText = "Enter Member Code (e.g. LIB-M1001) or Name...",
                 Size = new Size(698, 34),
                 TabIndex = 1
@@ -96,8 +115,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(194, 24, 91),
-                Location = new Point(771, 113),
-                Size = new Size(229, 47),
+                Location = new Point(771, 104),
+                Size = new Size(229, 44),
                 Text = "Verify Member",
                 UseVisualStyleBackColor = false,
                 TabIndex = 2
@@ -109,18 +128,18 @@ namespace LibraryManagementSystem
                 BorderStyle = BorderStyle.FixedSingle,
                 Font = new Font("Segoe UI", 9.5F),
                 ForeColor = Color.FromArgb(108, 117, 125),
-                Location = new Point(43, 175),
-                Padding = new Padding(14, 17, 14, 17),
-                Size = new Size(956, 90),
+                Location = new Point(43, 160),
+                Padding = new Padding(14, 14, 14, 14),
+                Size = new Size(956, 84),
                 Text = "No member selected. Enter Member Code or Name and click Verify.",
                 TabIndex = 3
             };
 
-            var lblIssueBook = CreateFieldLabel("Book ISBN or Title:", new Point(43, 300), 9F);
+            var lblIssueBook = CreateFieldLabel("Book ISBN or Title:", new Point(43, 264), 9F);
             txtIssueIsbn = new TextBox
             {
                 Font = new Font("Segoe UI", 10F),
-                Location = new Point(43, 337),
+                Location = new Point(43, 297),
                 PlaceholderText = "Enter ISBN (e.g. 978-0132350884) or Book Title...",
                 Size = new Size(698, 34),
                 TabIndex = 5
@@ -132,8 +151,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(194, 24, 91),
-                Location = new Point(771, 333),
-                Size = new Size(229, 47),
+                Location = new Point(771, 293),
+                Size = new Size(229, 44),
                 Text = "Verify Book",
                 UseVisualStyleBackColor = false,
                 TabIndex = 6
@@ -145,19 +164,19 @@ namespace LibraryManagementSystem
                 BorderStyle = BorderStyle.FixedSingle,
                 Font = new Font("Segoe UI", 9.5F),
                 ForeColor = Color.FromArgb(108, 117, 125),
-                Location = new Point(43, 400),
-                Padding = new Padding(14, 17, 14, 17),
-                Size = new Size(956, 90),
+                Location = new Point(43, 349),
+                Padding = new Padding(14, 14, 14, 14),
+                Size = new Size(956, 84),
                 Text = "No book selected. Enter ISBN or Title and click Verify.",
                 TabIndex = 7
             };
 
-            var lblOverdueDate = CreateFieldLabel("Overdue Date:", new Point(43, 525), 9F);
+            var lblOverdueDate = CreateFieldLabel("Overdue Date:", new Point(43, 453), 9F);
             dtpOverdueDate = new DateTimePicker
             {
                 Font = new Font("Segoe UI", 10F),
                 Format = DateTimePickerFormat.Short,
-                Location = new Point(43, 560),
+                Location = new Point(43, 486),
                 Size = new Size(240, 34),
                 Value = DateTime.Today.AddDays(14),
                 TabIndex = 9
@@ -168,19 +187,19 @@ namespace LibraryManagementSystem
                 AutoSize = true,
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(46, 125, 50),
-                Location = new Point(314, 565),
+                Location = new Point(314, 491),
                 Text = "(Standard 14 days)",
                 TabIndex = 10
             };
 
-            var lblIssueNotes = CreateFieldLabel("Notes:", new Point(43, 633), 9F);
+            var lblIssueNotes = CreateFieldLabel("Notes:", new Point(43, 540), 9F);
             txtIssueNotes = new TextBox
             {
                 Font = new Font("Segoe UI", 9.5F),
-                Location = new Point(43, 667),
+                Location = new Point(43, 573),
                 Multiline = true,
                 PlaceholderText = "Optional notes...",
-                Size = new Size(955, 89),
+                Size = new Size(955, 84),
                 TabIndex = 12
             };
 
@@ -190,8 +209,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 11F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(43, 800),
-                Size = new Size(957, 73),
+                Location = new Point(43, 682),
+                Size = new Size(957, 70),
                 Text = "Confirm Borrow Book",
                 UseVisualStyleBackColor = false,
                 TabIndex = 13
@@ -204,35 +223,32 @@ namespace LibraryManagementSystem
                 lblBookInfo, btnFindBook, txtIssueIsbn, lblIssueBook,
                 lblMemberInfo, btnFindMember, txtIssueMemberCode, lblIssueMember
             });
-            tabIssue.Controls.Add(secIssue);
-            tabIssue.Resize += (s, e) =>
+            pnlBorrowTab.Controls.Add(secIssue);
+            pnlBorrowTab.Resize += (s, e) => CenterIssueCard();
+            pnlBorrowTab.VisibleChanged += (s, e) =>
             {
-                int x = Math.Max(24, (tabIssue.ClientSize.Width - secIssue.Width) / 2) + tabIssue.AutoScrollPosition.X;
-                int y = Math.Max(20, Math.Min(33, (tabIssue.ClientSize.Height - secIssue.Height) / 2)) + tabIssue.AutoScrollPosition.Y;
-                secIssue.Location = new Point(x, y);
+                if (pnlBorrowTab.Visible) CenterIssueCard();
             };
 
-            // Tab 2: Return Book
-            tabReturn = new TabPage
+            // View 2: Return Book
+            pnlReturnTab = new BufferedPanel
             {
-                BackColor = Color.FromArgb(255, 247, 250),
-                BackgroundImage = Properties.Resources.lib,
-                BackgroundImageLayout = ImageLayout.Stretch,
-                Padding = new Padding(0),
-                Text = "  Return Book  ",
-                Name = "tabReturn"
+                Dock = DockStyle.Fill,
+                BackColor = Theme.Background,
+                Visible = false,
+                Name = "pnlReturnTab"
             };
 
-            var pnlReturnFilter = new Panel
+            var pnlReturnFilter = new BufferedPanel
             {
-                BackColor = Color.PapayaWhip,
+                BackColor = Color.White,
                 Dock = DockStyle.Top,
                 Size = new Size(1363, 73),
                 Name = "pnlReturnFilter"
             };
             AttachBorderLine(pnlReturnFilter, BorderSide.Bottom);
 
-            var lblReturnSearch = CreateFieldLabel("Search Borrowed Books:", new Point(24, 23), 9F);
+            lblReturnSearchRef = CreateFieldLabel("Search Borrowed Books:", new Point(24, 23), 9F);
             txtReturnSearch = new TextBox
             {
                 Font = new Font("Segoe UI", 9.5F),
@@ -243,20 +259,20 @@ namespace LibraryManagementSystem
             };
 
             pnlReturnFilter.Controls.Add(txtReturnSearch);
-            pnlReturnFilter.Controls.Add(lblReturnSearch);
+            pnlReturnFilter.Controls.Add(lblReturnSearchRef);
 
-            var pnlReturnBody = new Panel
+            var pnlReturnBody = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Padding = new Padding(23, 18, 23, 23),
-                BackColor = Color.Transparent
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop
             };
 
             dgvActiveLoans = new DataGridView
             {
                 Dock = DockStyle.Fill,
                 ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize,
-                GridColor = Color.PapayaWhip,
                 Name = "dgvActiveLoans",
                 RowHeadersWidth = 62,
                 TabIndex = 0
@@ -278,31 +294,31 @@ namespace LibraryManagementSystem
                 BackColor = Color.White,
                 BorderRadius = 12,
                 HeaderColor = Color.FromArgb(233, 30, 99),
-                Padding = new Padding(23, 75, 23, 27),
+                Padding = new Padding(23, 60, 23, 27),
                 ShowHeaderBar = true,
                 Title = "Process Book Return",
                 Name = "secReturnDetails"
             };
 
-            var lblRetTrxCode = CreateFieldLabel("Transaction Code:", new Point(29, 145));
-            txtRetTrxCode = CreateFieldTextBox(new Point(29, 175), 535, 1, readOnly: true);
+            var lblRetTrxCode = CreateFieldLabel("Transaction Code:", new Point(29, 75));
+            txtRetTrxCode = CreateFieldTextBox(new Point(29, 108), 535, 1, readOnly: true);
 
-            var lblRetBook = CreateFieldLabel("Book Title:", new Point(29, 245));
-            txtRetBook = CreateFieldTextBox(new Point(29, 275), 535, 3, readOnly: true);
+            var lblRetBook = CreateFieldLabel("Book Title:", new Point(29, 162));
+            txtRetBook = CreateFieldTextBox(new Point(29, 195), 535, 3, readOnly: true);
 
-            var lblRetMember = CreateFieldLabel("Member:", new Point(29, 345));
-            txtRetMember = CreateFieldTextBox(new Point(29, 375), 535, 5, readOnly: true);
+            var lblRetMember = CreateFieldLabel("Member:", new Point(29, 249));
+            txtRetMember = CreateFieldTextBox(new Point(29, 282), 535, 5, readOnly: true);
 
-            var lblRetDue = CreateFieldLabel("Overdue Date:", new Point(29, 445));
-            txtRetDue = CreateFieldTextBox(new Point(29, 475), 535, 7, readOnly: true);
+            var lblRetDue = CreateFieldLabel("Overdue Date:", new Point(29, 336));
+            txtRetDue = CreateFieldTextBox(new Point(29, 369), 535, 7, readOnly: true);
 
-            var lblRetNotes = CreateFieldLabel("Return Notes:", new Point(29, 550));
+            var lblRetNotes = CreateFieldLabel("Return Notes:", new Point(29, 423));
             txtRetNotes = new TextBox
             {
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(29, 583),
+                Location = new Point(29, 456),
                 Multiline = true,
-                Size = new Size(535, 139),
+                Size = new Size(535, 120),
                 TabIndex = 13
             };
 
@@ -312,7 +328,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(29, 767),
+                Location = new Point(29, 604),
                 Size = new Size(537, 70),
                 Text = "Complete Return",
                 UseVisualStyleBackColor = false,
@@ -337,16 +353,22 @@ namespace LibraryManagementSystem
             pnlReturnBody.Controls.Add(pnlReturnSpacer);
             pnlReturnBody.Controls.Add(secReturnDetails);
 
-            tabReturn.Controls.Add(pnlReturnBody);
-            tabReturn.Controls.Add(pnlReturnFilter);
+            pnlReturnTab.Controls.Add(pnlReturnBody);
+            pnlReturnTab.Controls.Add(pnlReturnFilter);
 
-            tabCirculation.Controls.Add(tabIssue);
-            tabCirculation.Controls.Add(tabReturn);
+            pnlCirculationBody.Controls.Add(pnlBorrowTab);
+            pnlCirculationBody.Controls.Add(pnlReturnTab);
 
-            pnlBorrowReturnView.Controls.Add(tabCirculation);
+            pnlBorrowReturnView.Controls.Add(pnlCirculationBody);
+            pnlBorrowReturnView.Controls.Add(pnlCirculationTabs);
             pnlContent.Controls.Add(pnlBorrowReturnView);
 
+            UpdateCirculationTabButtons();
+
             // Wire Borrow & Return events
+            btnTabBorrow.Click += (s, e) => ShowBorrowReturnTab(false);
+            btnTabReturn.Click += (s, e) => ShowBorrowReturnTab(true);
+
             btnFindMember.Click += (s, e) => VerifyMember();
             txtIssueMemberCode.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) VerifyMember(); };
 
@@ -365,13 +387,101 @@ namespace LibraryManagementSystem
                 }
             };
             btnProcessReturn.Click += (s, e) => PerformReturnBook();
-            tabCirculation.SelectedIndexChanged += (s, e) =>
+        }
+
+        private Button CreateCirculationTabButton(string text, Point location, int tabIndex)
+        {
+            var btn = new Button
             {
-                if (tabCirculation.SelectedTab == tabReturn)
+                BackColor = Color.White,
+                Cursor = Cursors.Hand,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                ForeColor = Theme.TextSecondary,
+                Location = location,
+                Size = new Size(220, 48),
+                TabIndex = tabIndex,
+                Text = text,
+                UseMnemonic = false,
+                UseVisualStyleBackColor = false
+            };
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = Theme.BorderSubtle;
+            btn.Paint += (s, e) =>
+            {
+                bool isSelected = (btn == btnTabBorrow && !_isReturnTabActive) || (btn == btnTabReturn && _isReturnTabActive);
+                if (isSelected)
                 {
-                    LoadActiveLoans();
+                    using var brush = new SolidBrush(Theme.Primary);
+                    e.Graphics.FillRectangle(brush, 0, btn.Height - 3, btn.Width, 3);
                 }
             };
+            return btn;
+        }
+
+        private void UpdateCirculationTabButtons()
+        {
+            ApplyTabButtonStyle(btnTabBorrow, !_isReturnTabActive);
+            ApplyTabButtonStyle(btnTabReturn, _isReturnTabActive);
+        }
+
+        private static void ApplyTabButtonStyle(Button btn, bool isActive)
+        {
+            btn.BackColor = isActive ? Theme.PrimaryLight : Color.White;
+            btn.ForeColor = isActive ? Theme.PrimaryDark : Theme.TextSecondary;
+            btn.FlatAppearance.BorderColor = isActive ? Theme.Primary : Theme.BorderSubtle;
+            btn.FlatAppearance.MouseOverBackColor = isActive ? Theme.PrimaryLight : Color.FromArgb(255, 245, 248);
+            btn.FlatAppearance.MouseDownBackColor = Theme.PrimarySoft;
+            btn.Invalidate();
+        }
+
+        private void ShowBorrowReturnTab(bool showReturn)
+        {
+            if (_isReturnTabActive == showReturn && pnlBorrowTab.Visible == !showReturn && pnlReturnTab.Visible == showReturn)
+            {
+                if (showReturn) LoadActiveLoans();
+                return;
+            }
+
+            _isReturnTabActive = showReturn;
+            UpdateCirculationTabButtons();
+            if (pnlCirculationTabs.IsHandleCreated) pnlCirculationTabs.Update();
+
+            BeginControlRedraw(pnlCirculationBody);
+            pnlCirculationBody.SuspendLayout();
+            try
+            {
+                pnlBorrowTab.Visible = !showReturn;
+                pnlReturnTab.Visible = showReturn;
+            }
+            finally
+            {
+                pnlCirculationBody.ResumeLayout(true);
+            }
+
+            if (showReturn)
+            {
+                LoadActiveLoans();
+            }
+            else
+            {
+                CenterIssueCard();
+            }
+
+            EndControlRedraw(pnlCirculationBody);
+        }
+
+        private void CenterIssueCard()
+        {
+            if (pnlBorrowTab.ClientSize.Width <= 0) return;
+
+            int x = Math.Max(20, (pnlBorrowTab.ClientSize.Width - secIssue.Width) / 2) + pnlBorrowTab.AutoScrollPosition.X;
+            int y = Math.Max(14, (pnlBorrowTab.ClientSize.Height - secIssue.Height) / 2) + pnlBorrowTab.AutoScrollPosition.Y;
+            var target = new Point(x, y);
+            if (secIssue.Location != target)
+            {
+                secIssue.Location = target;
+            }
         }
 
         private void UpdateDueDatePreview()
@@ -492,7 +602,10 @@ namespace LibraryManagementSystem
                 lblBookInfo.Text = "No book selected. Enter ISBN or Title and click Verify.";
                 lblBookInfo.ForeColor = Theme.TextSecondary;
 
-                LoadActiveLoans();
+                if (_isReturnTabActive)
+                {
+                    LoadActiveLoans();
+                }
             }
             else
             {
@@ -509,49 +622,51 @@ namespace LibraryManagementSystem
                 var all = Database.GetTransactions(search) ?? new List<TransactionDetailView>();
 
                 var activeLoans = all.FindAll(t => t != null && (t.Status == "Borrowed" || t.Status == "Overdue"));
-                dgvActiveLoans.DataSource = null;
-                dgvActiveLoans.DataSource = activeLoans;
-
-                foreach (DataGridViewColumn col in dgvActiveLoans.Columns)
+                BindGrid(dgvActiveLoans, activeLoans, () =>
                 {
-                    string prop = col.DataPropertyName ?? col.Name ?? "";
-                    if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(prop, "ReturnDate", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(prop, "IssuerName", StringComparison.OrdinalIgnoreCase))
+                    foreach (DataGridViewColumn col in dgvActiveLoans.Columns)
                     {
-                        col.Visible = false;
+                        string prop = col.DataPropertyName ?? col.Name ?? "";
+                        if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "IssueDate", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "ReturnDate", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "IssuerName", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.Visible = false;
+                        }
+                        else if (string.Equals(prop, "TransactionCode", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Code";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "BookTitle", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Book Title";
+                            col.FillWeight = 165;
+                        }
+                        else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "ISBN";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "MemberName", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Borrower";
+                            col.FillWeight = 115;
+                        }
+                        else if (string.Equals(prop, "DueDate", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Overdue";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Status";
+                            col.FillWeight = 70;
+                        }
                     }
-                    else if (string.Equals(prop, "TransactionCode", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Code";
-                        col.Width = 120;
-                    }
-                    else if (string.Equals(prop, "BookTitle", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Book Title";
-                        col.Width = 200;
-                    }
-                    else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "ISBN";
-                        col.Width = 130;
-                    }
-                    else if (string.Equals(prop, "MemberName", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Borrower";
-                        col.Width = 150;
-                    }
-                    else if (string.Equals(prop, "DueDate", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Overdue Date";
-                        col.Width = 130;
-                    }
-                    else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Status";
-                        col.Width = 90;
-                    }
-                }
+                });
             }
             catch (Exception ex)
             {

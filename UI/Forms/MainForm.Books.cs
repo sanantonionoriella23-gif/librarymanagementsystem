@@ -12,9 +12,11 @@ namespace LibraryManagementSystem
         private bool _suppressBookFilterEvents = false;
         private bool _bookCategoriesLoaded = false;
 
-        private Panel pnlBooksView = null!;
-        private Panel pnlBooksFilter = null!;
+        private BufferedPanel pnlBooksView = null!;
+        private BufferedPanel pnlBooksFilter = null!;
+        private Label lblBooksSearchRef = null!;
         private TextBox txtBooksSearch = null!;
+        private Label lblBooksCatFilterRef = null!;
         private ComboBox cmbBooksCategoryFilter = null!;
         private DataGridView dgvBooks = null!;
         private SectionBox secBookDetails = null!;
@@ -36,16 +38,16 @@ namespace LibraryManagementSystem
 
         private void InitializeBooksView()
         {
-            pnlBooksView = new Panel
+            pnlBooksView = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Size = new Size(1371, 1098),
-                BackColor = Color.Transparent,
+                BackColor = Theme.Background,
                 Visible = false,
                 Name = "pnlBooksView"
             };
 
-            pnlBooksFilter = new Panel
+            pnlBooksFilter = new BufferedPanel
             {
                 Dock = DockStyle.Top,
                 Size = new Size(1371, 83),
@@ -54,7 +56,7 @@ namespace LibraryManagementSystem
             };
             AttachBorderLine(pnlBooksFilter, BorderSide.Bottom);
 
-            var lblBooksSearch = CreateFieldLabel("🔍 Search Books:", new Point(24, 27), 9F);
+            lblBooksSearchRef = CreateFieldLabel("🔍 Search Books:", new Point(24, 27), 9F);
             txtBooksSearch = new TextBox
             {
                 Font = new Font("Segoe UI", 9.5F),
@@ -65,7 +67,7 @@ namespace LibraryManagementSystem
                 TabIndex = 1
             };
 
-            var lblBooksCatFilter = CreateFieldLabel("Category:", new Point(600, 27), 9F);
+            lblBooksCatFilterRef = CreateFieldLabel("Category:", new Point(600, 27), 9F);
             cmbBooksCategoryFilter = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
@@ -78,15 +80,16 @@ namespace LibraryManagementSystem
             };
 
             pnlBooksFilter.Controls.Add(cmbBooksCategoryFilter);
-            pnlBooksFilter.Controls.Add(lblBooksCatFilter);
+            pnlBooksFilter.Controls.Add(lblBooksCatFilterRef);
             pnlBooksFilter.Controls.Add(txtBooksSearch);
-            pnlBooksFilter.Controls.Add(lblBooksSearch);
+            pnlBooksFilter.Controls.Add(lblBooksSearchRef);
 
-            var pnlBooksBody = new Panel
+            var pnlBooksBody = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Padding = new Padding(24, 20, 24, 24),
-                BackColor = Color.Transparent
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop
             };
 
             dgvBooks = new DataGridView
@@ -120,34 +123,34 @@ namespace LibraryManagementSystem
                 Name = "secBookDetails"
             };
 
-            var lblIsbn = CreateFieldLabel("ISBN:", new Point(29, 50));
-            txtBookIsbn = CreateFieldTextBox(new Point(29, 80), 491, 1);
+            var lblIsbn = CreateFieldLabel("ISBN:", new Point(29, 64));
+            txtBookIsbn = CreateFieldTextBox(new Point(29, 92), 491, 1);
 
-            var lblBookTitle = CreateFieldLabel("Book Title:", new Point(29, 128));
-            txtBookTitle = CreateFieldTextBox(new Point(29, 158), 491, 3);
+            var lblBookTitle = CreateFieldLabel("Book Title:", new Point(29, 136));
+            txtBookTitle = CreateFieldTextBox(new Point(29, 164), 491, 3);
 
-            var lblAuthor = CreateFieldLabel("Author(s):", new Point(29, 212));
-            txtBookAuthor = CreateFieldTextBox(new Point(29, 242), 491, 5);
+            var lblAuthor = CreateFieldLabel("Author(s):", new Point(29, 210));
+            txtBookAuthor = CreateFieldTextBox(new Point(29, 238), 491, 5);
 
-            var lblCategory = CreateFieldLabel("Category:", new Point(29, 295));
+            var lblCategory = CreateFieldLabel("Category:", new Point(29, 284));
             cmbBookCategory = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 Font = new Font("Segoe UI", 9F),
                 FormattingEnabled = true,
-                Location = new Point(29, 325),
+                Location = new Point(29, 312),
                 Size = new Size(491, 33),
                 TabIndex = 7
             };
 
-            var lblPublisher = CreateFieldLabel("Publisher:", new Point(29, 378));
-            txtBookPublisher = CreateFieldTextBox(new Point(29, 408), 313, 9);
+            var lblPublisher = CreateFieldLabel("Publisher:", new Point(29, 360));
+            txtBookPublisher = CreateFieldTextBox(new Point(29, 388), 313, 9);
 
-            var lblYear = CreateFieldLabel("Publish Year:", new Point(29, 462));
+            var lblYear = CreateFieldLabel("Publish Year:", new Point(29, 434));
             numBookYear = new NumericUpDown
             {
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(29, 492),
+                Location = new Point(29, 462),
                 Size = new Size(314, 31),
                 Minimum = 1800,
                 Maximum = 2100,
@@ -155,22 +158,22 @@ namespace LibraryManagementSystem
                 TabIndex = 11
             };
 
-            var lblTotal = CreateFieldLabel("Total Copies:", new Point(29, 545));
+            var lblTotal = CreateFieldLabel("Total Copies:", new Point(29, 508));
             numBookTotalCopies = new NumericUpDown
             {
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(29, 575),
+                Location = new Point(29, 536),
                 Size = new Size(150, 31),
                 Minimum = 0,
                 Maximum = 10000,
                 TabIndex = 13
             };
 
-            var lblAvailable = CreateFieldLabel("Available:", new Point(193, 545));
+            var lblAvailable = CreateFieldLabel("Available:", new Point(193, 508));
             numBookAvailableCopies = new NumericUpDown
             {
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(193, 575),
+                Location = new Point(193, 536),
                 Size = new Size(150, 31),
                 Minimum = 0,
                 Maximum = 10000,
@@ -183,15 +186,15 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 7.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(194, 24, 91),
-                Location = new Point(364, 575),
+                Location = new Point(364, 532),
                 Size = new Size(157, 40),
                 Text = "🖨️ Spine Label",
                 UseVisualStyleBackColor = false,
                 TabIndex = 25
             };
 
-            var lblShelf = CreateFieldLabel("Shelf Location:", new Point(29, 628));
-            txtBookShelf = CreateFieldTextBox(new Point(29, 658), 313, 17);
+            var lblShelf = CreateFieldLabel("Shelf Location:", new Point(29, 582));
+            txtBookShelf = CreateFieldTextBox(new Point(29, 610), 313, 17);
 
             btnBookAdd = new Button
             {
@@ -199,8 +202,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(29, 725),
-                Size = new Size(143, 60),
+                Location = new Point(29, 670),
+                Size = new Size(143, 56),
                 Text = "+ Add Book",
                 UseVisualStyleBackColor = false,
                 TabIndex = 18
@@ -212,8 +215,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(233, 30, 99),
-                Location = new Point(186, 725),
-                Size = new Size(150, 60),
+                Location = new Point(186, 670),
+                Size = new Size(150, 56),
                 Text = "Update",
                 UseVisualStyleBackColor = false,
                 TabIndex = 19
@@ -225,8 +228,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(198, 40, 40),
-                Location = new Point(350, 725),
-                Size = new Size(171, 60),
+                Location = new Point(350, 670),
+                Size = new Size(171, 56),
                 Text = "Delete Book",
                 UseVisualStyleBackColor = false,
                 TabIndex = 20
@@ -238,8 +241,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(108, 117, 125),
-                Location = new Point(29, 800),
-                Size = new Size(493, 53),
+                Location = new Point(29, 742),
+                Size = new Size(493, 50),
                 Text = "Clear Fields",
                 UseVisualStyleBackColor = false,
                 TabIndex = 21
@@ -251,8 +254,8 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(29, 725),
-                Size = new Size(493, 70),
+                Location = new Point(29, 670),
+                Size = new Size(493, 66),
                 Text = "📖 Borrow This Book (14 Days)",
                 UseVisualStyleBackColor = false,
                 TabIndex = 26
@@ -392,53 +395,55 @@ namespace LibraryManagementSystem
                 string category = cmbBooksCategoryFilter.SelectedItem?.ToString() ?? "All Categories";
 
                 var books = Database.GetBooks(search, category);
-                dgvBooks.DataSource = null;
-                dgvBooks.DataSource = books;
-
-                foreach (DataGridViewColumn col in dgvBooks.Columns)
+                BindGrid(dgvBooks, books, () =>
                 {
-                    string prop = col.DataPropertyName ?? col.Name ?? "";
-                    if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
+                    foreach (DataGridViewColumn col in dgvBooks.Columns)
                     {
-                        col.Visible = false;
+                        string prop = col.DataPropertyName ?? col.Name ?? "";
+                        if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "Publisher", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "PublishYear", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.Visible = false;
+                        }
+                        else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "ISBN";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "Title", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Title";
+                            col.FillWeight = 175;
+                        }
+                        else if (string.Equals(prop, "Author", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Author";
+                            col.FillWeight = 115;
+                        }
+                        else if (string.Equals(prop, "Category", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Category";
+                            col.FillWeight = 100;
+                        }
+                        else if (string.Equals(prop, "AvailableCopies", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Avail";
+                            col.FillWeight = 55;
+                        }
+                        else if (string.Equals(prop, "TotalCopies", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Total";
+                            col.FillWeight = 55;
+                        }
+                        else if (string.Equals(prop, "ShelfLocation", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Shelf";
+                            col.FillWeight = 65;
+                        }
                     }
-                    else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "ISBN";
-                        col.Width = 120;
-                    }
-                    else if (string.Equals(prop, "Title", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Title";
-                        col.Width = 220;
-                    }
-                    else if (string.Equals(prop, "Author", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Author";
-                        col.Width = 140;
-                    }
-                    else if (string.Equals(prop, "Category", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Category";
-                        col.Width = 130;
-                    }
-                    else if (string.Equals(prop, "AvailableCopies", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Available";
-                        col.Width = 70;
-                    }
-                    else if (string.Equals(prop, "TotalCopies", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Total";
-                        col.Width = 60;
-                    }
-                    else if (string.Equals(prop, "ShelfLocation", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Shelf";
-                        col.Width = 100;
-                    }
-                }
+                });
             }
             catch (Exception ex)
             {
@@ -594,6 +599,7 @@ namespace LibraryManagementSystem
         private void ClearBookFields()
         {
             _selectedBookId = 0;
+            dgvBooks?.ClearSelection();
             txtBookIsbn.Clear();
             txtBookTitle.Clear();
             txtBookAuthor.Clear();
@@ -751,17 +757,33 @@ namespace LibraryManagementSystem
                 return;
             }
 
-            if (MessageBox.Show($"Are you sure you want to delete '{txtBookTitle.Text}' from the university catalog?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            var (activeCount, returnedCount) = Database.GetBookTransactionCounts(_selectedBookId);
+            if (activeCount > 0)
             {
-                if (Database.DeleteBook(_selectedBookId))
+                MessageBox.Show(
+                    $"Cannot delete '{txtBookTitle.Text}' because {activeCount} copy/copies are currently borrowed or overdue.\n\nPlease process all pending returns in Borrow & Return before deleting this book.",
+                    "Deletion Blocked",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            string confirmPrompt = returnedCount > 0
+                ? $"'{txtBookTitle.Text}' has {returnedCount} completed transaction record(s) in circulation history.\nDeleting this book will also remove those past history records.\n\nAre you sure you want to permanently delete this book?"
+                : $"Are you sure you want to delete '{txtBookTitle.Text}' from the university catalog?";
+
+            if (MessageBox.Show(confirmPrompt, "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                var (success, message) = Database.TryDeleteBook(_selectedBookId);
+                if (success)
                 {
-                    MessageBox.Show("Book deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadBooks();
                     ClearBookFields();
                 }
                 else
                 {
-                    MessageBox.Show("Failed to delete book.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

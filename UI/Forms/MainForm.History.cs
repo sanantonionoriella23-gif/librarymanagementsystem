@@ -9,11 +9,15 @@ namespace LibraryManagementSystem
     {
         private bool _suppressHistoryEvents = false;
 
-        private Panel pnlHistoryView = null!;
+        private BufferedPanel pnlHistoryView = null!;
+        private Label lblHistSearchRef = null!;
         private TextBox txtHistSearch = null!;
+        private Label lblHistStatusRef = null!;
         private ComboBox cmbHistStatusFilter = null!;
         private CheckBox chkEnableDateFilter = null!;
+        private Label lblHistFromRef = null!;
         private DateTimePicker dtpHistFrom = null!;
+        private Label lblHistToRef = null!;
         private DateTimePicker dtpHistTo = null!;
         private Button btnHistFilter = null!;
         private Button btnHistExport = null!;
@@ -22,16 +26,16 @@ namespace LibraryManagementSystem
 
         private void InitializeHistoryView()
         {
-            pnlHistoryView = new Panel
+            pnlHistoryView = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Size = new Size(1371, 1098),
-                BackColor = Color.Transparent,
+                BackColor = Theme.Background,
                 Visible = false,
                 Name = "pnlHistoryView"
             };
 
-            var pnlHistoryFilter = new Panel
+            var pnlHistoryFilter = new BufferedPanel
             {
                 Dock = DockStyle.Top,
                 Size = new Size(1371, 112),
@@ -40,7 +44,7 @@ namespace LibraryManagementSystem
             };
             AttachBorderLine(pnlHistoryFilter, BorderSide.Bottom);
 
-            var lblHistSearch = CreateFieldLabel("🔍 Search:", new Point(24, 21), 9F);
+            lblHistSearchRef = CreateFieldLabel("🔍 Search:", new Point(24, 21), 9F);
             txtHistSearch = new TextBox
             {
                 Font = new Font("Segoe UI", 9.5F),
@@ -50,7 +54,7 @@ namespace LibraryManagementSystem
                 TabIndex = 1
             };
 
-            var lblHistStatus = CreateFieldLabel("Status:", new Point(440, 21), 9F);
+            lblHistStatusRef = CreateFieldLabel("Status:", new Point(440, 21), 9F);
             cmbHistStatusFilter = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
@@ -100,7 +104,7 @@ namespace LibraryManagementSystem
                 TabIndex = 4
             };
 
-            var lblHistFrom = CreateFieldLabel("From:", new Point(165, 69));
+            lblHistFromRef = CreateFieldLabel("From:", new Point(165, 69));
             dtpHistFrom = new DateTimePicker
             {
                 Enabled = false,
@@ -112,7 +116,7 @@ namespace LibraryManagementSystem
                 TabIndex = 6
             };
 
-            var lblHistTo = CreateFieldLabel("To:", new Point(412, 69));
+            lblHistToRef = CreateFieldLabel("To:", new Point(412, 69));
             dtpHistTo = new DateTimePicker
             {
                 Enabled = false,
@@ -134,14 +138,14 @@ namespace LibraryManagementSystem
             pnlHistoryFilter.Controls.AddRange(new Control[]
             {
                 btnHistExport, btnHistFilter,
-                dtpHistTo, lblHistTo,
-                dtpHistFrom, lblHistFrom,
+                dtpHistTo, lblHistToRef,
+                dtpHistFrom, lblHistFromRef,
                 chkEnableDateFilter,
-                cmbHistStatusFilter, lblHistStatus,
-                txtHistSearch, lblHistSearch
+                cmbHistStatusFilter, lblHistStatusRef,
+                txtHistSearch, lblHistSearchRef
             });
 
-            var pnlHistorySummary = new Panel
+            var pnlHistorySummary = new BufferedPanel
             {
                 BackColor = Color.White,
                 Dock = DockStyle.Bottom,
@@ -160,11 +164,12 @@ namespace LibraryManagementSystem
             };
             pnlHistorySummary.Controls.Add(lblSummaryInfo);
 
-            var pnlHistoryBody = new Panel
+            var pnlHistoryBody = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Padding = new Padding(24, 20, 24, 20),
-                BackColor = Color.Transparent
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop
             };
 
             dgvHistory = new DataGridView
@@ -216,35 +221,35 @@ namespace LibraryManagementSystem
                 }
 
                 var list = Database.GetTransactions(search, status, from, to, memberId);
-                dgvHistory.DataSource = null;
-                dgvHistory.DataSource = list;
-
-                foreach (DataGridViewColumn col in dgvHistory.Columns)
+                BindGrid(dgvHistory, list, () =>
                 {
-                    string prop = col.DataPropertyName ?? col.Name ?? "";
-                    if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
-                        col.Visible = false;
-                    else if (string.Equals(prop, "TransactionCode", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Code";
-                    else if (string.Equals(prop, "BookTitle", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Book Title";
-                    else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "ISBN";
-                    else if (string.Equals(prop, "MemberName", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Member";
-                    else if (string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Member ID";
-                    else if (string.Equals(prop, "IssueDate", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Issued Date";
-                    else if (string.Equals(prop, "DueDate", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Overdue Date";
-                    else if (string.Equals(prop, "ReturnDate", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Returned Date";
-                    else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Status";
-                    else if (string.Equals(prop, "IssuerName", StringComparison.OrdinalIgnoreCase))
-                        col.HeaderText = "Processed By";
-                }
+                    foreach (DataGridViewColumn col in dgvHistory.Columns)
+                    {
+                        string prop = col.DataPropertyName ?? col.Name ?? "";
+                        if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
+                            col.Visible = false;
+                        else if (string.Equals(prop, "TransactionCode", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Code";
+                        else if (string.Equals(prop, "BookTitle", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Book Title";
+                        else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "ISBN";
+                        else if (string.Equals(prop, "MemberName", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Member";
+                        else if (string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Member ID";
+                        else if (string.Equals(prop, "IssueDate", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Issued Date";
+                        else if (string.Equals(prop, "DueDate", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Overdue Date";
+                        else if (string.Equals(prop, "ReturnDate", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Returned Date";
+                        else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Status";
+                        else if (string.Equals(prop, "IssuerName", StringComparison.OrdinalIgnoreCase))
+                            col.HeaderText = "Processed By";
+                    }
+                });
 
                 int total = list.Count;
                 int active = list.Count(t => t.Status == "Borrowed");

@@ -24,6 +24,7 @@ namespace LibraryManagementSystem
                      ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.ResizeRedraw |
                      ControlStyles.SupportsTransparentBackColor, true);
+            DoubleBuffered = true;
 
             BackColor = Color.White;
             Padding = new Padding(16);
@@ -57,6 +58,20 @@ namespace LibraryManagementSystem
             set { _headerColor = value; Invalidate(); }
         }
 
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            if (BackColor == Color.Transparent)
+            {
+                base.OnPaintBackground(e);
+                return;
+            }
+
+            using (SolidBrush bg = new SolidBrush(BackColor))
+            {
+                e.Graphics.FillRectangle(bg, ClientRectangle);
+            }
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -75,7 +90,7 @@ namespace LibraryManagementSystem
                 // Header bar if enabled
                 if (_showHeaderBar)
                 {
-                    Rectangle headerRect = new Rectangle(0, 0, Width - 1, 38);
+                    Rectangle headerRect = new Rectangle(0, 0, Width - 1, 36);
                     using (GraphicsPath headerPath = Theme.CreateRoundedRectangle(headerRect, _borderRadius))
                     {
                         using (SolidBrush hBrush = new SolidBrush(Theme.PrimaryLight))
@@ -87,7 +102,7 @@ namespace LibraryManagementSystem
                     {
                         using (SolidBrush tBrush = new SolidBrush(Theme.PrimaryDark))
                         {
-                            g.DrawString(_title, Theme.Subheader, tBrush, new PointF(14, 10));
+                            g.DrawString(_title, Theme.Subheader, tBrush, new PointF(14, 9));
                         }
                     }
                 }

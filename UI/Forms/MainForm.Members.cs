@@ -8,7 +8,8 @@ namespace LibraryManagementSystem
     {
         private int _selectedMemberId = 0;
 
-        private Panel pnlMembersView = null!;
+        private BufferedPanel pnlMembersView = null!;
+        private Label lblMembersSearchRef = null!;
         private TextBox txtMembersSearch = null!;
         private DataGridView dgvMembers = null!;
         private SectionBox secMemberDetails = null!;
@@ -27,16 +28,16 @@ namespace LibraryManagementSystem
 
         private void InitializeMembersView()
         {
-            pnlMembersView = new Panel
+            pnlMembersView = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Size = new Size(1371, 1098),
-                BackColor = Color.Transparent,
+                BackColor = Theme.Background,
                 Visible = false,
                 Name = "pnlMembersView"
             };
 
-            var pnlMembersFilter = new Panel
+            var pnlMembersFilter = new BufferedPanel
             {
                 Dock = DockStyle.Top,
                 Size = new Size(1371, 83),
@@ -45,7 +46,7 @@ namespace LibraryManagementSystem
             };
             AttachBorderLine(pnlMembersFilter, BorderSide.Bottom);
 
-            var lblMembersSearch = CreateFieldLabel("🔍 Search Members:", new Point(24, 27), 9F);
+            lblMembersSearchRef = CreateFieldLabel("🔍 Search Members:", new Point(24, 27), 9F);
             txtMembersSearch = new TextBox
             {
                 Font = new Font("Segoe UI", 9.5F),
@@ -57,13 +58,14 @@ namespace LibraryManagementSystem
             };
 
             pnlMembersFilter.Controls.Add(txtMembersSearch);
-            pnlMembersFilter.Controls.Add(lblMembersSearch);
+            pnlMembersFilter.Controls.Add(lblMembersSearchRef);
 
-            var pnlMembersBody = new Panel
+            var pnlMembersBody = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Padding = new Padding(24, 20, 24, 24),
-                BackColor = Color.Transparent
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop
             };
 
             dgvMembers = new DataGridView
@@ -97,8 +99,8 @@ namespace LibraryManagementSystem
                 Name = "secMemberDetails"
             };
 
-            var lblMemberCode = CreateFieldLabel("Member Code:", new Point(29, 55));
-            txtMemberCode = CreateFieldTextBox(new Point(29, 85), 352, 1);
+            var lblMemberCode = CreateFieldLabel("Member Code:", new Point(29, 72));
+            txtMemberCode = CreateFieldTextBox(new Point(29, 102), 352, 1);
 
             btnGenerateMemberCode = new Button
             {
@@ -106,52 +108,52 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(194, 24, 91),
-                Location = new Point(394, 83),
+                Location = new Point(394, 100),
                 Size = new Size(126, 35),
                 Text = "Auto Code",
                 UseVisualStyleBackColor = false,
                 TabIndex = 2
             };
 
-            var lblMemberFullName = CreateFieldLabel("Full Name:", new Point(29, 134));
-            txtMemberFullName = CreateFieldTextBox(new Point(29, 164), 491, 4);
+            var lblMemberFullName = CreateFieldLabel("Full Name:", new Point(29, 151));
+            txtMemberFullName = CreateFieldTextBox(new Point(29, 181), 491, 4);
 
-            var lblMemberEmail = CreateFieldLabel("Email Address:", new Point(29, 213));
-            txtMemberEmail = CreateFieldTextBox(new Point(29, 243), 491, 6);
+            var lblMemberEmail = CreateFieldLabel("Email Address:", new Point(29, 230));
+            txtMemberEmail = CreateFieldTextBox(new Point(29, 260), 491, 6);
 
-            var lblMemberPhone = CreateFieldLabel("Phone:", new Point(29, 292));
-            txtMemberPhone = CreateFieldTextBox(new Point(29, 322), 491, 8);
+            var lblMemberPhone = CreateFieldLabel("Phone:", new Point(29, 309));
+            txtMemberPhone = CreateFieldTextBox(new Point(29, 339), 491, 8);
 
-            var lblMemberAddress = CreateFieldLabel("Address:", new Point(29, 371));
+            var lblMemberAddress = CreateFieldLabel("Address:", new Point(29, 388));
             txtMemberAddress = new TextBox
             {
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(29, 401),
+                Location = new Point(29, 418),
                 Multiline = true,
                 Size = new Size(491, 80),
                 TabIndex = 10
             };
 
-            var lblMemberType = CreateFieldLabel("Member Type:", new Point(29, 498));
+            var lblMemberType = CreateFieldLabel("Member Type:", new Point(29, 515));
             cmbMemberType = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 Font = new Font("Segoe UI", 9F),
                 FormattingEnabled = true,
-                Location = new Point(29, 528),
+                Location = new Point(29, 545),
                 Size = new Size(236, 33),
                 TabIndex = 12
             };
             cmbMemberType.Items.AddRange(new object[] { "Student", "Faculty", "Public" });
             cmbMemberType.SelectedIndex = 0;
 
-            var lblMemberStatus = CreateFieldLabel("Membership Status:", new Point(284, 498));
+            var lblMemberStatus = CreateFieldLabel("Membership Status:", new Point(284, 515));
             cmbMemberStatus = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 Font = new Font("Segoe UI", 9F),
                 FormattingEnabled = true,
-                Location = new Point(284, 528),
+                Location = new Point(284, 545),
                 Size = new Size(236, 33),
                 TabIndex = 14
             };
@@ -164,7 +166,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(29, 600),
+                Location = new Point(29, 617),
                 Size = new Size(150, 58),
                 Text = "+ Register",
                 UseVisualStyleBackColor = false,
@@ -177,7 +179,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(233, 30, 99),
-                Location = new Point(193, 600),
+                Location = new Point(193, 617),
                 Size = new Size(155, 58),
                 Text = "Update",
                 UseVisualStyleBackColor = false,
@@ -190,7 +192,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(198, 40, 40),
-                Location = new Point(362, 600),
+                Location = new Point(362, 617),
                 Size = new Size(158, 58),
                 Text = "Delete",
                 UseVisualStyleBackColor = false,
@@ -203,7 +205,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(108, 117, 125),
-                Location = new Point(29, 676),
+                Location = new Point(29, 693),
                 Size = new Size(491, 52),
                 Text = "Clear Fields",
                 UseVisualStyleBackColor = false,
@@ -272,48 +274,49 @@ namespace LibraryManagementSystem
             {
                 string search = txtMembersSearch.Text.Trim();
                 var members = Database.GetMembers(search);
-                dgvMembers.DataSource = null;
-                dgvMembers.DataSource = members;
-
-                foreach (DataGridViewColumn col in dgvMembers.Columns)
+                BindGrid(dgvMembers, members, () =>
                 {
-                    string prop = col.DataPropertyName ?? col.Name ?? "";
-                    if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(prop, "RegisteredAt", StringComparison.OrdinalIgnoreCase))
+                    foreach (DataGridViewColumn col in dgvMembers.Columns)
                     {
-                        col.Visible = false;
+                        string prop = col.DataPropertyName ?? col.Name ?? "";
+                        if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "Address", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "RegisteredAt", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.Visible = false;
+                        }
+                        else if (string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Code";
+                            col.FillWeight = 85;
+                        }
+                        else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Full Name";
+                            col.FillWeight = 135;
+                        }
+                        else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Email";
+                            col.FillWeight = 135;
+                        }
+                        else if (string.Equals(prop, "Phone", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Phone";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "MemberType", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Type";
+                            col.FillWeight = 70;
+                        }
+                        else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Status";
+                            col.FillWeight = 65;
+                        }
                     }
-                    else if (string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Member Code";
-                        col.Width = 110;
-                    }
-                    else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Full Name";
-                        col.Width = 180;
-                    }
-                    else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Email";
-                        col.Width = 170;
-                    }
-                    else if (string.Equals(prop, "Phone", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Phone";
-                        col.Width = 110;
-                    }
-                    else if (string.Equals(prop, "MemberType", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Type";
-                        col.Width = 90;
-                    }
-                    else if (string.Equals(prop, "Status", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Status";
-                        col.Width = 80;
-                    }
-                }
+                });
             }
             catch (Exception ex)
             {
@@ -337,6 +340,7 @@ namespace LibraryManagementSystem
         private void ClearMemberFields()
         {
             _selectedMemberId = 0;
+            dgvMembers?.ClearSelection();
             txtMemberCode.Clear();
             txtMemberFullName.Clear();
             txtMemberEmail.Clear();
@@ -416,17 +420,33 @@ namespace LibraryManagementSystem
                 return;
             }
 
-            if (MessageBox.Show($"Are you sure you want to remove member '{txtMemberFullName.Text}'?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            var (activeCount, returnedCount) = Database.GetMemberTransactionCounts(_selectedMemberId);
+            if (activeCount > 0)
             {
-                if (Database.DeleteMember(_selectedMemberId))
+                MessageBox.Show(
+                    $"Cannot delete member '{txtMemberFullName.Text}' because they currently have {activeCount} active borrowed or overdue book(s).\n\nPlease process all pending returns in Borrow & Return first.",
+                    "Deletion Blocked",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            string confirmPrompt = returnedCount > 0
+                ? $"Member '{txtMemberFullName.Text}' has {returnedCount} completed transaction record(s) in circulation history.\nDeleting this member will also remove those past history records.\n\nAre you sure you want to permanently remove this member?"
+                : $"Are you sure you want to remove member '{txtMemberFullName.Text}'?";
+
+            if (MessageBox.Show(confirmPrompt, "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                var (success, message) = Database.TryDeleteMember(_selectedMemberId);
+                if (success)
                 {
-                    MessageBox.Show("Member deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadMembers();
                     ClearMemberFields();
                 }
                 else
                 {
-                    MessageBox.Show("Failed to delete member.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

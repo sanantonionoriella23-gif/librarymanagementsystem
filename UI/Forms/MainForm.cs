@@ -1,11 +1,16 @@
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace LibraryManagementSystem
 {
     public partial class MainForm : Form
     {
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        private const int WM_SETREDRAW = 0x000B;
+
         private enum AppView
         {
             Dashboard,
@@ -24,10 +29,12 @@ namespace LibraryManagementSystem
         }
 
         private AppView _currentView = AppView.Dashboard;
+        private bool _hasLoadedInitialView = false;
 
         public MainForm()
         {
             InitializeComponent();
+            DoubleBuffered = true;
             InitializeBooksView();
             InitializeBorrowReturnView();
             InitializeMembersView();
@@ -38,31 +45,130 @@ namespace LibraryManagementSystem
 
             Load += (s, e) =>
             {
+                ScaleMergedViewsToDpi();
                 ShowCurrentUser();
+                LayoutTopBarControls();
                 ShowView(AppView.Dashboard);
             };
+        }
+
+        private void ScaleMergedViewsToDpi()
+        {
+            float scaleX = pnlSidebar.Width / 343f;
+            float scaleY = pnlTopBar.Height / 72f;
+            if (Math.Abs(scaleX - 1f) >= 0.02f || Math.Abs(scaleY - 1f) >= 0.02f)
+            {
+                var factor = new SizeF(scaleX, scaleY);
+                pnlContent.SuspendLayout();
+                foreach (Control view in new Control[] { pnlBooksView, pnlBorrowReturnView, pnlMembersView, pnlHistoryView, pnlUsersView })
+                {
+                    view.Scale(factor);
+                }
+                pnlContent.ResumeLayout(true);
+            }
+
+            FixFilterBarSpacing();
+            CenterIssueCard();
+        }
+
+        private void FixFilterBarSpacing()
+        {
+            // Ensure auto-sized filter labels never touch adjacent input controls across DPI scales
+            EnsureControlGap(lblBooksSearchRef, txtBooksSearch, 10);
+            EnsureControlGap(txtBooksSearch, lblBooksCatFilterRef, 20);
+            EnsureControlGap(lblBooksCatFilterRef, cmbBooksCategoryFilter, 10);
+
+            EnsureControlGap(lblMembersSearchRef, txtMembersSearch, 10);
+            EnsureControlGap(lblReturnSearchRef, txtReturnSearch, 10);
+
+            EnsureControlGap(lblHistSearchRef, txtHistSearch, 10);
+            EnsureControlGap(txtHistSearch, lblHistStatusRef, 18);
+            EnsureControlGap(lblHistStatusRef, cmbHistStatusFilter, 10);
+            EnsureControlGap(cmbHistStatusFilter, btnHistFilter, 16);
+            EnsureControlGap(chkEnableDateFilter, lblHistFromRef, 18);
+            EnsureControlGap(lblHistFromRef, dtpHistFrom, 8);
+            EnsureControlGap(dtpHistFrom, lblHistToRef, 18);
+            EnsureControlGap(lblHistToRef, dtpHistTo, 8);
+        }
+
+        private static void EnsureControlGap(Control left, Control right, int minGap)
+        {
+            if (right.Left < left.Right + minGap)
+            {
+                right.Left = left.Right + minGap;
+            }
+        }
+
+        private static void BeginControlRedraw(Control control)
+        {
+            if (control.IsHandleCreated)
+            {
+                SendMessage(control.Handle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero);
+            }
+        }
+
+        private static void EndControlRedraw(Control control)
+        {
+            if (control.IsHandleCreated)
+            {
+                SendMessage(control.Handle, WM_SETREDRAW, (IntPtr)1, IntPtr.Zero);
+                control.Invalidate(true);
+                control.Update();
+            }
+        }
+
+        private static void BindGrid(DataGridView dgv, object dataSource, Action configureColumns)
+        {
+            BeginControlRedraw(dgv);
+            dgv.SuspendLayout();
+            try
+            {
+                dgv.DataSource = null;
+                dgv.DataSource = dataSource;
+                configureColumns();
+            }
+            finally
+            {
+                dgv.ResumeLayout(true);
+                EndControlRedraw(dgv);
+            }
         }
 
         private void ApplyCustomStyling()
         {
             Theme.StyleDataGridView(dgvRecent);
+            Theme.EnableDoubleBuffering(pnlSidebar);
+            Theme.EnableDoubleBuffering(pnlSidebarBottom);
+            Theme.EnableDoubleBuffering(pnlTopBar);
+
+            pnlContent.BackColor = Theme.Background;
+            pnlContent.BackdropImage = Theme.LibraryBackdrop;
+            pnlDashboardView.BackColor = Theme.Background;
+            pnlDashboardView.BackdropImage = Theme.LibraryBackdrop;
 
             // Solid top bar styling with subtle bottom divider line
             pnlTopBar.BackColor = Color.White;
             pnlTopBar.BackgroundImage = null;
+            lblPageTitle.BackColor = Color.White;
             lblPageTitle.UseMnemonic = false;
+            lblCurrentUser.BackColor = Color.White;
             AttachBorderLine(pnlTopBar, BorderSide.Bottom);
 
             // Style refresh button with smooth hover effect
             btnRefreshStats.Cursor = Cursors.Hand;
+            btnRefreshStats.FlatAppearance.MouseOverBackColor = Color.FromArgb(248, 187, 208);
+            btnRefreshStats.FlatAppearance.MouseDownBackColor = Theme.PrimarySoft;
             btnRefreshStats.MouseEnter += (s, e) => btnRefreshStats.BackColor = Color.FromArgb(248, 187, 208);
             btnRefreshStats.MouseLeave += (s, e) => btnRefreshStats.BackColor = Color.FromArgb(253, 237, 242);
 
+            btnLogout.Cursor = Cursors.Hand;
             btnLogout.MouseEnter += (s, e) => btnLogout.BackColor = Color.FromArgb(254, 226, 226);
             btnLogout.MouseLeave += (s, e) => btnLogout.BackColor = Color.FromArgb(254, 242, 242);
 
             AttachBorderLine(pnlSidebar, BorderSide.Right);
             AttachBorderLine(pnlSidebarBottom, BorderSide.Right);
+            pnlSidebar.Resize += (s, e) => LayoutSidebarNavigation();
+            pnlTopBar.Resize += (s, e) => LayoutTopBarControls();
         }
 
         private static void AttachBorderLine(Control control, BorderSide side)
@@ -128,14 +234,6 @@ namespace LibraryManagementSystem
                 lblBrandTitle.Visible = false;
                 lblBrandSubtitle.Visible = false;
 
-                Size navBtnSize = new Size(312, 48);
-                btnDashboard.Size = navBtnSize;
-                btnBooks.Size = navBtnSize;
-                btnBorrowReturn.Size = navBtnSize;
-                btnMembers.Size = navBtnSize;
-                btnHistory.Size = navBtnSize;
-                btnUsers.Size = navBtnSize;
-
                 if (user.Role == UserRole.User)
                 {
                     lblPageTitle.Text = "Student Library Portal";
@@ -143,10 +241,6 @@ namespace LibraryManagementSystem
                     btnBooks.Text = "Borrow Books";
                     btnHistory.Text = "My Borrowed Books";
                     secRecentActivity.Title = "My Borrowed Books & Overdue Dates";
-
-                    btnDashboard.Location = new Point(15, 25);
-                    btnBooks.Location = new Point(15, 87);
-                    btnHistory.Location = new Point(15, 149);
                 }
                 else if (user.Role == UserRole.Librarian)
                 {
@@ -157,12 +251,6 @@ namespace LibraryManagementSystem
                     btnMembers.Text = "Members";
                     btnHistory.Text = "Transactions";
                     secRecentActivity.Title = "Circulation Activity & Recent Transactions";
-
-                    btnDashboard.Location = new Point(15, 25);
-                    btnBooks.Location = new Point(15, 87);
-                    btnBorrowReturn.Location = new Point(15, 149);
-                    btnMembers.Location = new Point(15, 211);
-                    btnHistory.Location = new Point(15, 273);
                 }
                 else
                 {
@@ -174,22 +262,66 @@ namespace LibraryManagementSystem
                     btnHistory.Text = "Transactions";
                     btnUsers.Text = "User Management";
                     secRecentActivity.Title = "Circulation Activity & Recent Transactions";
-
-                    btnDashboard.Location = new Point(15, 25);
-                    btnBooks.Location = new Point(15, 87);
-                    btnBorrowReturn.Location = new Point(15, 149);
-                    btnMembers.Location = new Point(15, 211);
-                    btnHistory.Location = new Point(15, 273);
-                    btnUsers.Location = new Point(15, 335);
                 }
 
+                LayoutSidebarNavigation();
+                LayoutTopBarControls();
                 ConfigureDashboardLayout(user.Role);
             }
             else
             {
                 lblCurrentUser.Text = "Guest";
                 lblUserRoleBadge.Visible = false;
+                LayoutSidebarNavigation();
+                LayoutTopBarControls();
             }
+        }
+
+        private void LayoutSidebarNavigation()
+        {
+            int leftPad = pnlSidebarBottom.Padding.Left;
+            int rightPad = pnlSidebarBottom.Padding.Right;
+            int btnWidth = Math.Max(120, pnlSidebar.ClientSize.Width - leftPad - rightPad);
+
+            int btnHeight = Math.Max(42, (int)Math.Ceiling(btnDashboard.Font.GetHeight() * 2.5f));
+            int gap = Math.Max(10, pnlSidebarBottom.Padding.Top);
+            int y = Math.Max(16, pnlSidebarBottom.Padding.Top + 6);
+
+            var navButtons = new[] { btnDashboard, btnBooks, btnBorrowReturn, btnMembers, btnHistory, btnUsers };
+
+            pnlSidebar.SuspendLayout();
+            foreach (var btn in navButtons)
+            {
+                btn.Cursor = Cursors.Hand;
+                btn.UseMnemonic = false;
+                if (!btn.Visible) continue;
+                btn.Location = new Point(leftPad, y);
+                btn.Size = new Size(btnWidth, btnHeight);
+                y += btnHeight + gap;
+            }
+            pnlSidebar.ResumeLayout(true);
+        }
+
+        private void LayoutTopBarControls()
+        {
+            if (pnlTopBar.ClientSize.Width <= 0) return;
+
+            Size textSize = TextRenderer.MeasureText(btnRefreshStats.Text, btnRefreshStats.Font);
+            int btnWidth = Math.Max(104, textSize.Width + 28);
+            int btnHeight = Math.Max(30, Math.Min(pnlTopBar.ClientSize.Height - 12, textSize.Height + 14));
+            int rightMargin = 18;
+
+            btnRefreshStats.Size = new Size(btnWidth, btnHeight);
+            btnRefreshStats.Location = new Point(
+                pnlTopBar.ClientSize.Width - btnWidth - rightMargin,
+                (pnlTopBar.ClientSize.Height - btnHeight) / 2);
+
+            int userLeft = Math.Max(lblPageTitle.Right + 16, btnRefreshStats.Left - lblCurrentUser.Width - 14);
+            int userWidth = Math.Max(120, btnRefreshStats.Left - userLeft - 14);
+            lblCurrentUser.Location = new Point(userLeft, (pnlTopBar.ClientSize.Height - lblCurrentUser.Height) / 2);
+            lblCurrentUser.Size = new Size(userWidth, lblCurrentUser.Height);
+
+            lblPageTitle.Location = new Point(lblPageTitle.Left, (pnlTopBar.ClientSize.Height - lblPageTitle.Height) / 2);
         }
 
         private void ConfigureDashboardLayout(UserRole role)
@@ -199,17 +331,19 @@ namespace LibraryManagementSystem
             tlpMetrics.ColumnStyles.Clear();
             tlpMetrics.RowStyles.Clear();
 
+            const int rowHeight = 110;
+
             if (role == UserRole.User)
             {
                 tlpMetrics.ColumnCount = 4;
                 tlpMetrics.RowCount = 1;
-                tlpMetrics.Height = 115;
+                tlpMetrics.Height = rowHeight + tlpMetrics.Padding.Bottom;
 
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, 115F));
+                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
 
                 cardTotalBooks.Title = "MY BORROWED BOOKS";
                 cardTotalBooks.Subtitle = "Currently in your possession";
@@ -240,13 +374,13 @@ namespace LibraryManagementSystem
             {
                 tlpMetrics.ColumnCount = 3;
                 tlpMetrics.RowCount = 2;
-                tlpMetrics.Height = 235;
+                tlpMetrics.Height = (2 * rowHeight) + tlpMetrics.Padding.Bottom;
 
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
-                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, 115F));
-                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, 115F));
+                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
+                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
 
                 cardTotalBooks.Title = "TOTAL VOLUMES";
                 cardTotalBooks.Subtitle = "Collection catalog volume";
@@ -289,13 +423,13 @@ namespace LibraryManagementSystem
             {
                 tlpMetrics.ColumnCount = 3;
                 tlpMetrics.RowCount = 2;
-                tlpMetrics.Height = 235;
+                tlpMetrics.Height = (2 * rowHeight) + tlpMetrics.Padding.Bottom;
 
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
                 tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
-                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, 115F));
-                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, 115F));
+                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
+                tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
 
                 cardTotalBooks.Title = "TOTAL VOLUMES";
                 cardTotalBooks.Subtitle = "Complete catalog volume";
@@ -364,7 +498,7 @@ namespace LibraryManagementSystem
                     cardOverdueBooks.Value = userStats.TotalCatalogAvailable.ToString("N0");
                     cardOverdueBooks.Subtitle = "Ready on library shelves";
 
-                    dgvRecent.DataSource = Database.GetTransactions(memberId: memberId);
+                    BindGrid(dgvRecent, Database.GetTransactions(memberId: memberId), FormatRecentGrid);
                 }
                 else
                 {
@@ -385,10 +519,8 @@ namespace LibraryManagementSystem
                         cardExtra.Value = stats.TotalReturned.ToString("N0");
                     }
 
-                    dgvRecent.DataSource = Database.GetTransactions();
+                    BindGrid(dgvRecent, Database.GetTransactions(), FormatRecentGrid);
                 }
-
-                FormatRecentGrid();
             }
             catch (Exception ex)
             {
@@ -423,44 +555,52 @@ namespace LibraryManagementSystem
                     else if (string.Equals(prop, "TransactionCode", StringComparison.OrdinalIgnoreCase))
                     {
                         col.HeaderText = "Code";
-                        col.Width = isStudent ? 130 : 110;
+                        col.FillWeight = 95;
+                        col.MinimumWidth = 80;
                     }
                     else if (string.Equals(prop, "BookTitle", StringComparison.OrdinalIgnoreCase))
                     {
                         col.HeaderText = "Book Title";
-                        col.Width = isStudent ? 280 : 220;
+                        col.FillWeight = 185;
+                        col.MinimumWidth = 140;
                     }
                     else if (string.Equals(prop, "ISBN", StringComparison.OrdinalIgnoreCase))
                     {
                         col.HeaderText = "ISBN";
-                        col.Width = isStudent ? 140 : 120;
+                        col.FillWeight = 105;
+                        col.MinimumWidth = 90;
                     }
                     else if (string.Equals(prop, "MemberName", StringComparison.OrdinalIgnoreCase))
                     {
                         col.Visible = true;
                         col.HeaderText = "Borrower";
-                        col.Width = 160;
+                        col.FillWeight = 125;
+                        col.MinimumWidth = 100;
                     }
                     else if (string.Equals(prop, "MemberCode", StringComparison.OrdinalIgnoreCase))
                     {
                         col.Visible = true;
                         col.HeaderText = "Member ID";
-                        col.Width = 110;
+                        col.FillWeight = 90;
+                        col.MinimumWidth = 80;
                     }
                     else if (string.Equals(prop, "IssueDate", StringComparison.OrdinalIgnoreCase))
                     {
-                        col.HeaderText = isStudent ? "Borrowed Date" : "Issued Date";
-                        col.Width = isStudent ? 140 : 120;
+                        col.HeaderText = isStudent ? "Borrowed" : "Issued";
+                        col.FillWeight = 100;
+                        col.MinimumWidth = 85;
                     }
                     else if (string.Equals(prop, "DueDate", StringComparison.OrdinalIgnoreCase))
                     {
-                        col.HeaderText = "Overdue Date";
-                        col.Width = isStudent ? 140 : 120;
+                        col.HeaderText = "Overdue";
+                        col.FillWeight = 100;
+                        col.MinimumWidth = 85;
                     }
                     else if (string.Equals(prop, "ReturnDate", StringComparison.OrdinalIgnoreCase))
                     {
-                        col.HeaderText = "Return Date";
-                        col.Width = isStudent ? 130 : 110;
+                        col.HeaderText = "Returned";
+                        col.FillWeight = 80;
+                        col.MinimumWidth = 70;
                     }
                 }
             }
@@ -490,42 +630,38 @@ namespace LibraryManagementSystem
                 return;
             }
 
-            _currentView = view;
-
-            pnlContent.SuspendLayout();
-            pnlDashboardView.Visible = view == AppView.Dashboard;
-            pnlBooksView.Visible = view == AppView.Books;
-            pnlBorrowReturnView.Visible = view == AppView.BorrowReturn;
-            pnlMembersView.Visible = view == AppView.Members;
-            pnlHistoryView.Visible = view == AppView.History;
-            pnlUsersView.Visible = view == AppView.Users;
-
-            switch (view)
+            if (_hasLoadedInitialView && _currentView == view)
             {
-                case AppView.Dashboard:
-                    pnlDashboardView.BringToFront();
-                    break;
-                case AppView.Books:
-                    pnlBooksView.BringToFront();
-                    break;
-                case AppView.BorrowReturn:
-                    pnlBorrowReturnView.BringToFront();
-                    break;
-                case AppView.Members:
-                    pnlMembersView.BringToFront();
-                    break;
-                case AppView.History:
-                    pnlHistoryView.BringToFront();
-                    break;
-                case AppView.Users:
-                    pnlUsersView.BringToFront();
-                    break;
+                RefreshCurrentView();
+                return;
             }
-            pnlContent.ResumeLayout(true);
+
+            _hasLoadedInitialView = true;
+            _currentView = view;
 
             UpdatePageTitle(view, role);
             UpdateSidebarHighlight(view);
+            if (pnlTopBar.IsHandleCreated) pnlTopBar.Update();
+            if (pnlSidebar.IsHandleCreated) pnlSidebar.Update();
+
+            BeginControlRedraw(pnlContent);
+            pnlContent.SuspendLayout();
+            try
+            {
+                pnlDashboardView.Visible = view == AppView.Dashboard;
+                pnlBooksView.Visible = view == AppView.Books;
+                pnlBorrowReturnView.Visible = view == AppView.BorrowReturn;
+                pnlMembersView.Visible = view == AppView.Members;
+                pnlHistoryView.Visible = view == AppView.History;
+                pnlUsersView.Visible = view == AppView.Users;
+            }
+            finally
+            {
+                pnlContent.ResumeLayout(true);
+            }
+
             RefreshCurrentView();
+            EndControlRedraw(pnlContent);
         }
 
         private void UpdatePageTitle(AppView view, UserRole role)
@@ -564,7 +700,10 @@ namespace LibraryManagementSystem
                 bool isActive = view == activeView;
                 btn.UseVisualStyleBackColor = false;
                 btn.BackColor = isActive ? Theme.PrimaryLight : Color.White;
-                btn.ForeColor = isActive ? Theme.PrimaryDark : Color.FromArgb(30, 41, 59);
+                btn.ForeColor = isActive ? Theme.PrimaryDark : Theme.TextPrimary;
+                btn.FlatAppearance.BorderColor = isActive ? Theme.Primary : Color.Maroon;
+                btn.FlatAppearance.MouseOverBackColor = isActive ? Theme.PrimaryLight : Color.FromArgb(255, 245, 248);
+                btn.FlatAppearance.MouseDownBackColor = Theme.PrimarySoft;
             }
         }
 
@@ -582,7 +721,10 @@ namespace LibraryManagementSystem
                     break;
                 case AppView.BorrowReturn:
                     UpdateDueDatePreview();
-                    LoadActiveLoans();
+                    if (_isReturnTabActive)
+                    {
+                        LoadActiveLoans();
+                    }
                     break;
                 case AppView.Members:
                     ApplyMembersRolePermissions();

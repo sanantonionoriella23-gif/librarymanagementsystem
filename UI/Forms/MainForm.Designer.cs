@@ -18,9 +18,9 @@ namespace LibraryManagementSystem
         private System.Windows.Forms.Label lblPageTitle;
         private System.Windows.Forms.Label lblCurrentUser;
         private System.Windows.Forms.Label lblUserRoleBadge;
-        private System.Windows.Forms.Panel pnlContent;
-        private System.Windows.Forms.Panel pnlDashboardView;
-        private System.Windows.Forms.TableLayoutPanel tlpMetrics;
+        private LibraryManagementSystem.BufferedPanel pnlContent;
+        private LibraryManagementSystem.BufferedPanel pnlDashboardView;
+        private LibraryManagementSystem.BufferedTableLayoutPanel tlpMetrics;
         private LibraryManagementSystem.CardButton cardTotalBooks;
         private LibraryManagementSystem.CardButton cardAvailableBooks;
         private LibraryManagementSystem.CardButton cardBorrowedBooks;
@@ -58,11 +58,11 @@ namespace LibraryManagementSystem
             lblCurrentUser = new Label();
             lblPageTitle = new Label();
             lblUserRoleBadge = new Label();
-            pnlContent = new Panel();
-            pnlDashboardView = new Panel();
+            pnlContent = new BufferedPanel();
+            pnlDashboardView = new BufferedPanel();
             secRecentActivity = new SectionBox();
             dgvRecent = new DataGridView();
-            tlpMetrics = new TableLayoutPanel();
+            tlpMetrics = new BufferedTableLayoutPanel();
             cardTotalBooks = new CardButton();
             cardAvailableBooks = new CardButton();
             cardBorrowedBooks = new CardButton();
@@ -100,104 +100,122 @@ namespace LibraryManagementSystem
             // 
             // btnUsers
             // 
+            btnUsers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnUsers.BackColor = Color.White;
+            btnUsers.Cursor = Cursors.Hand;
             btnUsers.FlatAppearance.BorderColor = Color.Maroon;
             btnUsers.FlatStyle = FlatStyle.Flat;
             btnUsers.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnUsers.ForeColor = Color.FromArgb(30, 41, 59);
-            btnUsers.Location = new Point(15, 335);
+            btnUsers.Location = new Point(17, 335);
             btnUsers.Margin = new Padding(4, 5, 4, 5);
             btnUsers.Name = "btnUsers";
             btnUsers.Padding = new Padding(23, 0, 0, 0);
-            btnUsers.Size = new Size(312, 48);
+            btnUsers.Size = new Size(309, 48);
             btnUsers.TabIndex = 7;
             btnUsers.Text = "User Management";
             btnUsers.TextAlign = ContentAlignment.MiddleLeft;
-            btnUsers.UseVisualStyleBackColor = true;
+            btnUsers.UseMnemonic = false;
+            btnUsers.UseVisualStyleBackColor = false;
             // 
             // btnHistory
             // 
+            btnHistory.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnHistory.BackColor = Color.White;
+            btnHistory.Cursor = Cursors.Hand;
             btnHistory.FlatAppearance.BorderColor = Color.Maroon;
             btnHistory.FlatStyle = FlatStyle.Flat;
             btnHistory.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnHistory.ForeColor = Color.FromArgb(30, 41, 59);
-            btnHistory.Location = new Point(15, 273);
+            btnHistory.Location = new Point(17, 273);
             btnHistory.Margin = new Padding(4, 5, 4, 5);
             btnHistory.Name = "btnHistory";
             btnHistory.Padding = new Padding(23, 0, 0, 0);
-            btnHistory.Size = new Size(312, 48);
+            btnHistory.Size = new Size(309, 48);
             btnHistory.TabIndex = 6;
             btnHistory.Text = "Transactions";
             btnHistory.TextAlign = ContentAlignment.MiddleLeft;
-            btnHistory.UseVisualStyleBackColor = true;
+            btnHistory.UseMnemonic = false;
+            btnHistory.UseVisualStyleBackColor = false;
             // 
             // btnBorrowReturn
             // 
+            btnBorrowReturn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnBorrowReturn.BackColor = Color.White;
-            btnBorrowReturn.FlatAppearance.BorderColor = Color.FromArgb(192, 0, 0);
+            btnBorrowReturn.Cursor = Cursors.Hand;
+            btnBorrowReturn.FlatAppearance.BorderColor = Color.Maroon;
             btnBorrowReturn.FlatStyle = FlatStyle.Flat;
             btnBorrowReturn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnBorrowReturn.ForeColor = Color.FromArgb(30, 41, 59);
-            btnBorrowReturn.Location = new Point(15, 149);
+            btnBorrowReturn.Location = new Point(17, 149);
             btnBorrowReturn.Margin = new Padding(4, 5, 4, 5);
             btnBorrowReturn.Name = "btnBorrowReturn";
             btnBorrowReturn.Padding = new Padding(23, 0, 0, 0);
-            btnBorrowReturn.Size = new Size(312, 48);
+            btnBorrowReturn.Size = new Size(309, 48);
             btnBorrowReturn.TabIndex = 5;
             btnBorrowReturn.Text = "Borrow & Return";
             btnBorrowReturn.TextAlign = ContentAlignment.MiddleLeft;
             btnBorrowReturn.UseMnemonic = false;
-            btnBorrowReturn.UseVisualStyleBackColor = true;
+            btnBorrowReturn.UseVisualStyleBackColor = false;
             // 
             // btnMembers
             // 
+            btnMembers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnMembers.BackColor = Color.White;
+            btnMembers.Cursor = Cursors.Hand;
             btnMembers.FlatAppearance.BorderColor = Color.Maroon;
             btnMembers.FlatStyle = FlatStyle.Flat;
             btnMembers.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnMembers.ForeColor = Color.FromArgb(30, 41, 59);
-            btnMembers.Location = new Point(15, 211);
+            btnMembers.Location = new Point(17, 211);
             btnMembers.Margin = new Padding(4, 5, 4, 5);
             btnMembers.Name = "btnMembers";
             btnMembers.Padding = new Padding(23, 0, 0, 0);
-            btnMembers.Size = new Size(312, 48);
+            btnMembers.Size = new Size(309, 48);
             btnMembers.TabIndex = 4;
             btnMembers.Text = "Members";
             btnMembers.TextAlign = ContentAlignment.MiddleLeft;
-            btnMembers.UseVisualStyleBackColor = true;
+            btnMembers.UseMnemonic = false;
+            btnMembers.UseVisualStyleBackColor = false;
             // 
             // btnBooks
             // 
+            btnBooks.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnBooks.BackColor = Color.White;
+            btnBooks.Cursor = Cursors.Hand;
             btnBooks.FlatAppearance.BorderColor = Color.Maroon;
             btnBooks.FlatStyle = FlatStyle.Flat;
             btnBooks.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnBooks.ForeColor = Color.FromArgb(30, 41, 59);
-            btnBooks.Location = new Point(15, 87);
+            btnBooks.Location = new Point(17, 87);
             btnBooks.Margin = new Padding(4, 5, 4, 5);
             btnBooks.Name = "btnBooks";
             btnBooks.Padding = new Padding(23, 0, 0, 0);
-            btnBooks.Size = new Size(312, 48);
+            btnBooks.Size = new Size(309, 48);
             btnBooks.TabIndex = 3;
             btnBooks.Text = "Books Catalog";
             btnBooks.TextAlign = ContentAlignment.MiddleLeft;
-            btnBooks.UseVisualStyleBackColor = true;
+            btnBooks.UseMnemonic = false;
+            btnBooks.UseVisualStyleBackColor = false;
             // 
             // btnDashboard
             // 
+            btnDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnDashboard.BackColor = Color.White;
+            btnDashboard.Cursor = Cursors.Hand;
+            btnDashboard.FlatAppearance.BorderColor = Color.Maroon;
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnDashboard.ForeColor = Color.FromArgb(173, 20, 87);
-            btnDashboard.Location = new Point(15, 25);
+            btnDashboard.Location = new Point(17, 25);
             btnDashboard.Margin = new Padding(4, 5, 4, 5);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Padding = new Padding(23, 0, 0, 0);
-            btnDashboard.Size = new Size(312, 48);
+            btnDashboard.Size = new Size(309, 48);
             btnDashboard.TabIndex = 2;
             btnDashboard.Text = "Dashboard";
             btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
+            btnDashboard.UseMnemonic = false;
             btnDashboard.UseVisualStyleBackColor = false;
             // 
             // lblBrandSubtitle
@@ -257,8 +275,7 @@ namespace LibraryManagementSystem
             // 
             // pnlTopBar
             // 
-            pnlTopBar.BackColor = Color.Transparent;
-            pnlTopBar.BackgroundImage = Properties.Resources.lib;
+            pnlTopBar.BackColor = Color.White;
             pnlTopBar.Controls.Add(btnRefreshStats);
             pnlTopBar.Controls.Add(lblCurrentUser);
             pnlTopBar.Controls.Add(lblPageTitle);
@@ -279,10 +296,10 @@ namespace LibraryManagementSystem
             btnRefreshStats.FlatStyle = FlatStyle.Flat;
             btnRefreshStats.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnRefreshStats.ForeColor = Color.FromArgb(173, 20, 87);
-            btnRefreshStats.Location = new Point(1225, 16);
+            btnRefreshStats.Location = new Point(1192, 12);
             btnRefreshStats.Margin = new Padding(4, 5, 4, 5);
             btnRefreshStats.Name = "btnRefreshStats";
-            btnRefreshStats.Size = new Size(115, 40);
+            btnRefreshStats.Size = new Size(155, 48);
             btnRefreshStats.TabIndex = 3;
             btnRefreshStats.Text = "↻ Refresh";
             btnRefreshStats.UseVisualStyleBackColor = false;
@@ -290,10 +307,10 @@ namespace LibraryManagementSystem
             // lblCurrentUser
             // 
             lblCurrentUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblCurrentUser.BackColor = Color.Transparent;
+            lblCurrentUser.BackColor = Color.White;
             lblCurrentUser.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             lblCurrentUser.ForeColor = Color.FromArgb(30, 41, 59);
-            lblCurrentUser.Location = new Point(780, 22);
+            lblCurrentUser.Location = new Point(745, 22);
             lblCurrentUser.Margin = new Padding(4, 0, 4, 0);
             lblCurrentUser.Name = "lblCurrentUser";
             lblCurrentUser.Size = new Size(430, 28);
@@ -304,7 +321,7 @@ namespace LibraryManagementSystem
             // lblPageTitle
             // 
             lblPageTitle.AutoSize = true;
-            lblPageTitle.BackColor = Color.PapayaWhip;
+            lblPageTitle.BackColor = Color.White;
             lblPageTitle.FlatStyle = FlatStyle.Flat;
             lblPageTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             lblPageTitle.ForeColor = Color.Maroon;
@@ -314,6 +331,7 @@ namespace LibraryManagementSystem
             lblPageTitle.Size = new Size(171, 41);
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "Dashboard";
+            lblPageTitle.UseMnemonic = false;
             // 
             // lblUserRoleBadge
             // 
@@ -326,8 +344,7 @@ namespace LibraryManagementSystem
             // pnlContent
             // 
             pnlContent.AutoScroll = false;
-            pnlContent.BackgroundImage = Properties.Resources.lib;
-            pnlContent.BackgroundImageLayout = ImageLayout.Stretch;
+            pnlContent.BackColor = Color.FromArgb(254, 250, 252);
             pnlContent.Controls.Add(pnlDashboardView);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(343, 72);
@@ -340,7 +357,7 @@ namespace LibraryManagementSystem
             // pnlDashboardView
             // 
             pnlDashboardView.AutoScroll = true;
-            pnlDashboardView.BackColor = Color.Transparent;
+            pnlDashboardView.BackColor = Color.FromArgb(254, 250, 252);
             pnlDashboardView.Controls.Add(secRecentActivity);
             pnlDashboardView.Controls.Add(tlpMetrics);
             pnlDashboardView.Dock = DockStyle.Fill;
@@ -361,7 +378,7 @@ namespace LibraryManagementSystem
             secRecentActivity.Location = new Point(34, 271);
             secRecentActivity.Margin = new Padding(0);
             secRecentActivity.Name = "secRecentActivity";
-            secRecentActivity.Padding = new Padding(16, 46, 16, 16);
+            secRecentActivity.Padding = new Padding(20, 70, 20, 20);
             secRecentActivity.ShowHeaderBar = true;
             secRecentActivity.Size = new Size(1303, 797);
             secRecentActivity.TabIndex = 1;

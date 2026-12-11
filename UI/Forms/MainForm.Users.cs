@@ -8,7 +8,7 @@ namespace LibraryManagementSystem
     {
         private int _selectedUserId = 0;
 
-        private Panel pnlUsersView = null!;
+        private BufferedPanel pnlUsersView = null!;
         private DataGridView dgvUsers = null!;
         private SectionBox secUserDetails = null!;
         private TextBox txtUserUsername = null!;
@@ -25,12 +25,13 @@ namespace LibraryManagementSystem
 
         private void InitializeUsersView()
         {
-            pnlUsersView = new Panel
+            pnlUsersView = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 Size = new Size(1371, 1098),
                 Padding = new Padding(24, 20, 24, 24),
-                BackColor = Color.Transparent,
+                BackColor = Theme.Background,
+                BackdropImage = Theme.LibraryBackdrop,
                 Visible = false,
                 Name = "pnlUsersView"
             };
@@ -66,30 +67,30 @@ namespace LibraryManagementSystem
                 Name = "secUserDetails"
             };
 
-            var lblUserUsername = CreateFieldLabel("Username:", new Point(29, 50));
-            txtUserUsername = CreateFieldTextBox(new Point(29, 80), 491, 1, fontSize: 9.5F);
+            var lblUserUsername = CreateFieldLabel("Username:", new Point(29, 72));
+            txtUserUsername = CreateFieldTextBox(new Point(29, 102), 491, 1, fontSize: 9.5F);
 
-            var lblUserFullName = CreateFieldLabel("Full Name:", new Point(29, 128));
-            txtUserFullName = CreateFieldTextBox(new Point(29, 158), 491, 3, fontSize: 9.5F);
+            var lblUserFullName = CreateFieldLabel("Full Name:", new Point(29, 150));
+            txtUserFullName = CreateFieldTextBox(new Point(29, 180), 491, 3, fontSize: 9.5F);
 
-            var lblUserEmail = CreateFieldLabel("Email:", new Point(29, 212));
-            txtUserEmail = CreateFieldTextBox(new Point(29, 242), 491, 5, fontSize: 9.5F);
+            var lblUserEmail = CreateFieldLabel("Email:", new Point(29, 234));
+            txtUserEmail = CreateFieldTextBox(new Point(29, 264), 491, 5, fontSize: 9.5F);
 
-            var lblUserRole = CreateFieldLabel("Hierarchy Role:", new Point(29, 300));
+            var lblUserRole = CreateFieldLabel("Hierarchy Role:", new Point(29, 322));
             cmbUserRole = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 Font = new Font("Segoe UI", 9.5F),
                 FormattingEnabled = true,
-                Location = new Point(29, 333),
+                Location = new Point(29, 355),
                 Size = new Size(491, 33),
                 TabIndex = 7
             };
             cmbUserRole.Items.AddRange(new object[] { "Admin", "Librarian", "User" });
             cmbUserRole.SelectedIndex = 1; // Default to Librarian
 
-            var lblUserPassword = CreateFieldLabel("Password / New Pass:", new Point(29, 400));
-            txtUserPassword = CreateFieldTextBox(new Point(29, 433), 491, 10, fontSize: 9.5F);
+            var lblUserPassword = CreateFieldLabel("Password / New Pass:", new Point(29, 422));
+            txtUserPassword = CreateFieldTextBox(new Point(29, 455), 491, 10, fontSize: 9.5F);
 
             chkUserIsActive = new CheckBox
             {
@@ -98,7 +99,7 @@ namespace LibraryManagementSystem
                 CheckState = CheckState.Checked,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(46, 125, 50),
-                Location = new Point(29, 508),
+                Location = new Point(29, 530),
                 Text = "Account Active && Enabled",
                 UseVisualStyleBackColor = true,
                 TabIndex = 8
@@ -110,7 +111,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(29, 575),
+                Location = new Point(29, 597),
                 Size = new Size(236, 60),
                 Text = "+ Add User",
                 UseVisualStyleBackColor = false,
@@ -123,7 +124,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(233, 30, 99),
-                Location = new Point(286, 575),
+                Location = new Point(286, 597),
                 Size = new Size(236, 60),
                 Text = "Update User",
                 UseVisualStyleBackColor = false,
@@ -136,7 +137,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(194, 24, 91),
-                Location = new Point(29, 650),
+                Location = new Point(29, 672),
                 Size = new Size(236, 57),
                 Text = "Reset Password",
                 UseVisualStyleBackColor = false,
@@ -149,7 +150,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(198, 40, 40),
-                Location = new Point(286, 650),
+                Location = new Point(286, 672),
                 Size = new Size(236, 57),
                 Text = "Delete User",
                 UseVisualStyleBackColor = false,
@@ -162,7 +163,7 @@ namespace LibraryManagementSystem
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(108, 117, 125),
-                Location = new Point(29, 725),
+                Location = new Point(29, 747),
                 Size = new Size(493, 50),
                 Text = "Clear Fields",
                 UseVisualStyleBackColor = false,
@@ -210,52 +211,48 @@ namespace LibraryManagementSystem
             try
             {
                 var list = Database.GetUsers();
-                dgvUsers.DataSource = null;
-                dgvUsers.DataSource = list;
-
-                foreach (DataGridViewColumn col in dgvUsers.Columns)
+                BindGrid(dgvUsers, list, () =>
                 {
-                    string prop = col.DataPropertyName ?? col.Name ?? "";
-                    if (string.Equals(prop, "PasswordHash", StringComparison.OrdinalIgnoreCase))
+                    foreach (DataGridViewColumn col in dgvUsers.Columns)
                     {
-                        col.Visible = false;
+                        string prop = col.DataPropertyName ?? col.Name ?? "";
+                        if (string.Equals(prop, "PasswordHash", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.Visible = false;
+                        }
+                        else if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "ID";
+                            col.FillWeight = 40;
+                        }
+                        else if (string.Equals(prop, "Username", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Username";
+                            col.FillWeight = 95;
+                        }
+                        else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Full Name";
+                            col.FillWeight = 155;
+                        }
+                        else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Email";
+                            col.FillWeight = 155;
+                        }
+                        else if (string.Equals(prop, "Role", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Role";
+                            col.FillWeight = 80;
+                        }
+                        else if (string.Equals(prop, "IsActive", StringComparison.OrdinalIgnoreCase))
+                        {
+                            col.HeaderText = "Active";
+                            col.FillWeight = 60;
+                        }
                     }
-                    else if (string.Equals(prop, "Id", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "ID";
-                        col.Width = 50;
-                    }
-                    else if (string.Equals(prop, "Username", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Username";
-                        col.Width = 120;
-                    }
-                    else if (string.Equals(prop, "FullName", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Full Name";
-                        col.Width = 180;
-                    }
-                    else if (string.Equals(prop, "Email", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Email";
-                        col.Width = 180;
-                    }
-                    else if (string.Equals(prop, "Role", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Role";
-                        col.Width = 100;
-                    }
-                    else if (string.Equals(prop, "IsActive", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Active";
-                        col.Width = 80;
-                    }
-                    else if (string.Equals(prop, "CreatedAt", StringComparison.OrdinalIgnoreCase))
-                    {
-                        col.HeaderText = "Created Date";
-                        col.Width = 130;
-                    }
-                }
+                });
             }
             catch (Exception ex)
             {
@@ -281,6 +278,7 @@ namespace LibraryManagementSystem
         private void ClearUserFields()
         {
             _selectedUserId = 0;
+            dgvUsers?.ClearSelection();
             txtUserUsername.ReadOnly = false;
             txtUserUsername.Clear();
             txtUserFullName.Clear();
@@ -420,17 +418,29 @@ namespace LibraryManagementSystem
                 return;
             }
 
+            int txCount = Database.GetUserTransactionCount(_selectedUserId);
+            if (txCount > 0)
+            {
+                MessageBox.Show(
+                    $"Cannot delete account '{txtUserUsername.Text}' because it is referenced by {txCount} circulation transaction(s) in the audit trail.\n\nTo revoke access without removing history, uncheck 'Account Active & Enabled' and click Update User.",
+                    "Deletion Blocked",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             if (MessageBox.Show($"Are you sure you want to permanently delete account '{txtUserUsername.Text}'?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                if (Database.DeleteUser(_selectedUserId))
+                var (success, message) = Database.TryDeleteUser(_selectedUserId);
+                if (success)
                 {
-                    MessageBox.Show("User account deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadUsers();
                     ClearUserFields();
                 }
                 else
                 {
-                    MessageBox.Show("Failed to delete user.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

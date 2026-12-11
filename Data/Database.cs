@@ -178,20 +178,27 @@ namespace LibraryManagementSystem
 
         public static bool AddUser(User user, string plainPassword)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            try
             {
-                cmd.CommandText = @"
-                    INSERT INTO Users (Username, PasswordHash, FullName, Email, Role, IsActive)
-                    VALUES (@Username, @PasswordHash, @FullName, @Email, @Role, @IsActive);";
-                cmd.Parameters.AddWithValue("@Username", user.Username.Trim());
-                cmd.Parameters.AddWithValue("@PasswordHash", plainPassword);
-                cmd.Parameters.AddWithValue("@FullName", user.FullName.Trim());
-                cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
-                cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        INSERT INTO Users (Username, PasswordHash, FullName, Email, Role, IsActive)
+                        VALUES (@Username, @PasswordHash, @FullName, @Email, @Role, @IsActive);";
+                    cmd.Parameters.AddWithValue("@Username", user.Username.Trim());
+                    cmd.Parameters.AddWithValue("@PasswordHash", plainPassword);
+                    cmd.Parameters.AddWithValue("@FullName", user.FullName.Trim());
+                    cmd.Parameters.AddWithValue("@Email", user.Email?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
+                    cmd.Parameters.AddWithValue("@IsActive", user.IsActive ? 1 : 0);
 
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
@@ -226,16 +233,50 @@ namespace LibraryManagementSystem
             }
         }
 
-        public static bool DeleteUser(int userId)
+        public static int GetUserTransactionCount(int userId)
         {
             using (var conn = GetConnection())
             using (var cmd = conn.CreateCommand())
             {
-                cmd.CommandText = "DELETE FROM Users WHERE Id = @Id;";
+                cmd.CommandText = "SELECT COUNT(*) FROM Transactions WHERE IssuedByUserId = @Id;";
                 cmd.Parameters.AddWithValue("@Id", userId);
-                return cmd.ExecuteNonQuery() > 0;
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
+
+        public static (bool Success, string Message) TryDeleteUser(int userId)
+        {
+            try
+            {
+                using (var conn = GetConnection())
+                {
+                    using (var checkCmd = conn.CreateCommand())
+                    {
+                        checkCmd.CommandText = "SELECT COUNT(*) FROM Transactions WHERE IssuedByUserId = @Id;";
+                        checkCmd.Parameters.AddWithValue("@Id", userId);
+                        int txCount = Convert.ToInt32(checkCmd.ExecuteScalar());
+                        if (txCount > 0)
+                        {
+                            return (false, $"Cannot delete this user account because it is referenced by {txCount} circulation transaction(s) in the audit trail.\n\nTo disable access without removing history, uncheck 'Account Active & Enabled' and click Update User.");
+                        }
+                    }
+
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.CommandText = "DELETE FROM Users WHERE Id = @Id;";
+                        cmd.Parameters.AddWithValue("@Id", userId);
+                        bool deleted = cmd.ExecuteNonQuery() > 0;
+                        return (deleted, deleted ? "User account deleted successfully." : "User account not found.");
+                    }
+                }
+            }
+            catch (SqliteException ex)
+            {
+                return (false, "Unable to delete user account: " + ex.Message);
+            }
+        }
+
+        public static bool DeleteUser(int userId) => TryDeleteUser(userId).Success;
 
        
         public static List<Book> GetBooks(string search = "", string category = "All")
@@ -359,62 +400,155 @@ namespace LibraryManagementSystem
 
         public static bool AddBook(Book book)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            try
             {
-                cmd.CommandText = @"
-                    INSERT INTO Books (ISBN, Title, Author, Category, Publisher, PublishYear, TotalCopies, AvailableCopies, ShelfLocation)
-                    VALUES (@ISBN, @Title, @Author, @Category, @Publisher, @PublishYear, @TotalCopies, @AvailableCopies, @ShelfLocation);";
-                cmd.Parameters.AddWithValue("@ISBN", book.ISBN.Trim());
-                cmd.Parameters.AddWithValue("@Title", book.Title.Trim());
-                cmd.Parameters.AddWithValue("@Author", book.Author.Trim());
-                cmd.Parameters.AddWithValue("@Category", book.Category.Trim());
-                cmd.Parameters.AddWithValue("@Publisher", book.Publisher?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@PublishYear", book.PublishYear);
-                cmd.Parameters.AddWithValue("@TotalCopies", book.TotalCopies);
-                cmd.Parameters.AddWithValue("@AvailableCopies", book.AvailableCopies);
-                cmd.Parameters.AddWithValue("@ShelfLocation", book.ShelfLocation?.Trim() ?? "");
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        INSERT INTO Books (ISBN, Title, Author, Category, Publisher, PublishYear, TotalCopies, AvailableCopies, ShelfLocation)
+                        VALUES (@ISBN, @Title, @Author, @Category, @Publisher, @PublishYear, @TotalCopies, @AvailableCopies, @ShelfLocation);";
+                    cmd.Parameters.AddWithValue("@ISBN", book.ISBN.Trim());
+                    cmd.Parameters.AddWithValue("@Title", book.Title.Trim());
+                    cmd.Parameters.AddWithValue("@Author", book.Author.Trim());
+                    cmd.Parameters.AddWithValue("@Category", book.Category.Trim());
+                    cmd.Parameters.AddWithValue("@Publisher", book.Publisher?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@PublishYear", book.PublishYear);
+                    cmd.Parameters.AddWithValue("@TotalCopies", book.TotalCopies);
+                    cmd.Parameters.AddWithValue("@AvailableCopies", book.AvailableCopies);
+                    cmd.Parameters.AddWithValue("@ShelfLocation", book.ShelfLocation?.Trim() ?? "");
 
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
         public static bool UpdateBook(Book book)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            try
             {
-                cmd.CommandText = @"
-                    UPDATE Books 
-                    SET ISBN = @ISBN, Title = @Title, Author = @Author, Category = @Category, 
-                        Publisher = @Publisher, PublishYear = @PublishYear, 
-                        TotalCopies = @TotalCopies, AvailableCopies = @AvailableCopies, ShelfLocation = @ShelfLocation
-                    WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", book.Id);
-                cmd.Parameters.AddWithValue("@ISBN", book.ISBN.Trim());
-                cmd.Parameters.AddWithValue("@Title", book.Title.Trim());
-                cmd.Parameters.AddWithValue("@Author", book.Author.Trim());
-                cmd.Parameters.AddWithValue("@Category", book.Category.Trim());
-                cmd.Parameters.AddWithValue("@Publisher", book.Publisher?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@PublishYear", book.PublishYear);
-                cmd.Parameters.AddWithValue("@TotalCopies", book.TotalCopies);
-                cmd.Parameters.AddWithValue("@AvailableCopies", book.AvailableCopies);
-                cmd.Parameters.AddWithValue("@ShelfLocation", book.ShelfLocation?.Trim() ?? "");
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        UPDATE Books 
+                        SET ISBN = @ISBN, Title = @Title, Author = @Author, Category = @Category, 
+                            Publisher = @Publisher, PublishYear = @PublishYear, 
+                            TotalCopies = @TotalCopies, AvailableCopies = @AvailableCopies, ShelfLocation = @ShelfLocation
+                        WHERE Id = @Id;";
+                    cmd.Parameters.AddWithValue("@Id", book.Id);
+                    cmd.Parameters.AddWithValue("@ISBN", book.ISBN.Trim());
+                    cmd.Parameters.AddWithValue("@Title", book.Title.Trim());
+                    cmd.Parameters.AddWithValue("@Author", book.Author.Trim());
+                    cmd.Parameters.AddWithValue("@Category", book.Category.Trim());
+                    cmd.Parameters.AddWithValue("@Publisher", book.Publisher?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@PublishYear", book.PublishYear);
+                    cmd.Parameters.AddWithValue("@TotalCopies", book.TotalCopies);
+                    cmd.Parameters.AddWithValue("@AvailableCopies", book.AvailableCopies);
+                    cmd.Parameters.AddWithValue("@ShelfLocation", book.ShelfLocation?.Trim() ?? "");
 
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
-        public static bool DeleteBook(int bookId)
+        private static (int ActiveCount, int ReturnedCount) GetEntityTransactionCounts(string fkColumn, int entityId)
         {
+            string column = fkColumn == "BookId" ? "BookId"
+                          : fkColumn == "MemberId" ? "MemberId"
+                          : throw new ArgumentException("Unsupported foreign key column.", nameof(fkColumn));
+
             using (var conn = GetConnection())
             using (var cmd = conn.CreateCommand())
             {
-                cmd.CommandText = "DELETE FROM Books WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", bookId);
-                return cmd.ExecuteNonQuery() > 0;
+                cmd.CommandText = $@"
+                    SELECT
+                        COALESCE(SUM(CASE WHEN Status IN ('Borrowed', 'Overdue') THEN 1 ELSE 0 END), 0),
+                        COALESCE(SUM(CASE WHEN Status = 'Returned' THEN 1 ELSE 0 END), 0)
+                    FROM Transactions
+                    WHERE {column} = @EntityId;";
+                cmd.Parameters.AddWithValue("@EntityId", entityId);
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return (reader.GetInt32(0), reader.GetInt32(1));
+                    }
+                }
+            }
+            return (0, 0);
+        }
+
+        private static (bool Success, string Message) TryDeleteEntityWithReturnedHistory(string tableName, string fkColumn, string entityLabel, int entityId)
+        {
+            string table = tableName == "Books" ? "Books"
+                         : tableName == "Members" ? "Members"
+                         : throw new ArgumentException("Unsupported table.", nameof(tableName));
+            string column = fkColumn == "BookId" ? "BookId"
+                          : fkColumn == "MemberId" ? "MemberId"
+                          : throw new ArgumentException("Unsupported foreign key column.", nameof(fkColumn));
+
+            try
+            {
+                using (var conn = GetConnection())
+                using (var transaction = conn.BeginTransaction())
+                {
+                    using (var activeCmd = conn.CreateCommand())
+                    {
+                        activeCmd.Transaction = transaction;
+                        activeCmd.CommandText = $"SELECT COUNT(*) FROM Transactions WHERE {column} = @Id AND Status IN ('Borrowed', 'Overdue');";
+                        activeCmd.Parameters.AddWithValue("@Id", entityId);
+                        int activeCount = Convert.ToInt32(activeCmd.ExecuteScalar());
+                        if (activeCount > 0)
+                        {
+                            transaction.Rollback();
+                            return (false, $"Cannot delete this {entityLabel} because it currently has {activeCount} active borrowed or overdue loan(s).\n\nPlease process all returns in Borrow & Return first.");
+                        }
+                    }
+
+                    using (var delTxCmd = conn.CreateCommand())
+                    {
+                        delTxCmd.Transaction = transaction;
+                        delTxCmd.CommandText = $"DELETE FROM Transactions WHERE {column} = @Id AND Status = 'Returned';";
+                        delTxCmd.Parameters.AddWithValue("@Id", entityId);
+                        delTxCmd.ExecuteNonQuery();
+                    }
+
+                    int affected;
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.Transaction = transaction;
+                        cmd.CommandText = $"DELETE FROM {table} WHERE Id = @Id;";
+                        cmd.Parameters.AddWithValue("@Id", entityId);
+                        affected = cmd.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+                    string capitalized = char.ToUpperInvariant(entityLabel[0]) + entityLabel.Substring(1);
+                    return (affected > 0, affected > 0 ? $"{capitalized} deleted successfully." : $"{capitalized} record not found.");
+                }
+            }
+            catch (SqliteException ex)
+            {
+                return (false, $"Unable to delete {entityLabel}: " + ex.Message);
             }
         }
+
+        public static (int ActiveCount, int ReturnedCount) GetBookTransactionCounts(int bookId)
+            => GetEntityTransactionCounts("BookId", bookId);
+
+        public static (bool Success, string Message) TryDeleteBook(int bookId)
+            => TryDeleteEntityWithReturnedHistory("Books", "BookId", "book", bookId);
+
+        public static bool DeleteBook(int bookId) => TryDeleteBook(bookId).Success;
 
         public static List<string> GetCategories()
         {
@@ -536,56 +670,67 @@ namespace LibraryManagementSystem
 
         public static bool AddMember(Member member)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            try
             {
-                cmd.CommandText = @"
-                    INSERT INTO Members (MemberCode, FullName, Email, Phone, Address, MemberType, Status)
-                    VALUES (@MemberCode, @FullName, @Email, @Phone, @Address, @MemberType, @Status);";
-                cmd.Parameters.AddWithValue("@MemberCode", member.MemberCode.Trim());
-                cmd.Parameters.AddWithValue("@FullName", member.FullName.Trim());
-                cmd.Parameters.AddWithValue("@Email", member.Email?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Phone", member.Phone?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Address", member.Address?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@MemberType", member.MemberType);
-                cmd.Parameters.AddWithValue("@Status", member.Status);
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        INSERT INTO Members (MemberCode, FullName, Email, Phone, Address, MemberType, Status)
+                        VALUES (@MemberCode, @FullName, @Email, @Phone, @Address, @MemberType, @Status);";
+                    cmd.Parameters.AddWithValue("@MemberCode", member.MemberCode.Trim());
+                    cmd.Parameters.AddWithValue("@FullName", member.FullName.Trim());
+                    cmd.Parameters.AddWithValue("@Email", member.Email?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@Phone", member.Phone?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@Address", member.Address?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@MemberType", member.MemberType);
+                    cmd.Parameters.AddWithValue("@Status", member.Status);
 
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
         public static bool UpdateMember(Member member)
         {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
+            try
             {
-                cmd.CommandText = @"
-                    UPDATE Members 
-                    SET FullName = @FullName, Email = @Email, Phone = @Phone, 
-                        Address = @Address, MemberType = @MemberType, Status = @Status
-                    WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", member.Id);
-                cmd.Parameters.AddWithValue("@FullName", member.FullName.Trim());
-                cmd.Parameters.AddWithValue("@Email", member.Email?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Phone", member.Phone?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@Address", member.Address?.Trim() ?? "");
-                cmd.Parameters.AddWithValue("@MemberType", member.MemberType);
-                cmd.Parameters.AddWithValue("@Status", member.Status);
+                using (var conn = GetConnection())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        UPDATE Members 
+                        SET FullName = @FullName, Email = @Email, Phone = @Phone, 
+                            Address = @Address, MemberType = @MemberType, Status = @Status
+                        WHERE Id = @Id;";
+                    cmd.Parameters.AddWithValue("@Id", member.Id);
+                    cmd.Parameters.AddWithValue("@FullName", member.FullName.Trim());
+                    cmd.Parameters.AddWithValue("@Email", member.Email?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@Phone", member.Phone?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@Address", member.Address?.Trim() ?? "");
+                    cmd.Parameters.AddWithValue("@MemberType", member.MemberType);
+                    cmd.Parameters.AddWithValue("@Status", member.Status);
 
-                return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (SqliteException)
+            {
+                return false;
             }
         }
 
-        public static bool DeleteMember(int memberId)
-        {
-            using (var conn = GetConnection())
-            using (var cmd = conn.CreateCommand())
-            {
-                cmd.CommandText = "DELETE FROM Members WHERE Id = @Id;";
-                cmd.Parameters.AddWithValue("@Id", memberId);
-               return cmd.ExecuteNonQuery() > 0;
-            }
-        }
+        public static (int ActiveCount, int ReturnedCount) GetMemberTransactionCounts(int memberId)
+            => GetEntityTransactionCounts("MemberId", memberId);
+
+        public static (bool Success, string Message) TryDeleteMember(int memberId)
+            => TryDeleteEntityWithReturnedHistory("Members", "MemberId", "member", memberId);
+
+        public static bool DeleteMember(int memberId) => TryDeleteMember(memberId).Success;
 
        
 

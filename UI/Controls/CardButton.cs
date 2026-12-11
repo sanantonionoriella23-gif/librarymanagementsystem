@@ -20,6 +20,9 @@ namespace LibraryManagementSystem
         private bool _isHovered = false;
         private bool _isPressed = false;
         private int _borderRadius = 12;
+        private Bitmap? _cachedIcon;
+        private string _cachedIconName = "";
+        private Color _cachedIconColor;
 
         public CardButton()
         {
@@ -28,10 +31,34 @@ namespace LibraryManagementSystem
                      ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.ResizeRedraw |
                      ControlStyles.SupportsTransparentBackColor, true);
+            DoubleBuffered = true;
 
             BackColor = Color.White;
             Size = new Size(200, 100);
             Cursor = Cursors.Hand;
+        }
+
+        private Bitmap? GetCachedIcon(int iconSize)
+        {
+            if (string.IsNullOrEmpty(_iconName)) return null;
+            if (_cachedIcon == null || _cachedIconName != _iconName || _cachedIconColor != _accentColor || _cachedIcon.Width != iconSize)
+            {
+                _cachedIcon?.Dispose();
+                _cachedIcon = Icons.CreateIcon(_iconName, iconSize, _accentColor);
+                _cachedIconName = _iconName;
+                _cachedIconColor = _accentColor;
+            }
+            return _cachedIcon;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _cachedIcon?.Dispose();
+                _cachedIcon = null;
+            }
+            base.Dispose(disposing);
         }
 
         [Category("Appearance")]
@@ -110,7 +137,7 @@ namespace LibraryManagementSystem
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
+            Rectangle rect = new Rectangle(1, 1, Width - 3, Height - 3);
 
             // Background card fill
             Color bgColor = _isPressed ? Color.FromArgb(254, 240, 244) :
@@ -134,7 +161,7 @@ namespace LibraryManagementSystem
                 // Left Accent Indicator Pill
                 using (SolidBrush accentBrush = new SolidBrush(_accentColor))
                 {
-                    Rectangle accentPill = new Rectangle(0, 10, 5, Height - 20);
+                    Rectangle accentPill = new Rectangle(1, 10, 5, Height - 20);
                     using (GraphicsPath pillPath = Theme.CreateRoundedRectangle(accentPill, 2))
                     {
                         g.FillPath(accentBrush, pillPath);
@@ -155,9 +182,10 @@ namespace LibraryManagementSystem
                     g.FillEllipse(iconBg, iconX - 6, iconY - 6, iconSize + 12, iconSize + 12);
                 }
 
-                using (Bitmap ico = Icons.CreateIcon(_iconName, iconSize, _accentColor))
+                var cachedIco = GetCachedIcon(iconSize);
+                if (cachedIco != null)
                 {
-                    g.DrawImage(ico, iconX, iconY);
+                    g.DrawImage(cachedIco, iconX, iconY);
                 }
             }
 

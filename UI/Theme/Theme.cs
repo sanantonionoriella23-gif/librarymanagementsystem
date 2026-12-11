@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace LibraryManagementSystem
@@ -48,11 +49,21 @@ namespace LibraryManagementSystem
         public static readonly Font BodyBold = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
         public static readonly Font SmallRegular = new Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point);
 
+        private static Image? _libraryBackdrop;
+        public static Image LibraryBackdrop => _libraryBackdrop ??= Properties.Resources.lib;
+
+        public static void EnableDoubleBuffering(Control control)
+        {
+            typeof(Control).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.SetValue(control, true);
+        }
+
         /// <summary>
         /// Styles a DataGridView into a clean institutional catalog table.
         /// </summary>
         public static void StyleDataGridView(DataGridView dgv)
         {
+            EnableDoubleBuffering(dgv);
             dgv.BackgroundColor = Color.White;
             dgv.BorderStyle = BorderStyle.None;
             dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -68,9 +79,10 @@ namespace LibraryManagementSystem
             // University Column Header Style
             dgv.ColumnHeadersDefaultCellStyle.BackColor = PrimaryDark;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersDefaultCellStyle.Font = Subheader;
+            dgv.ColumnHeadersDefaultCellStyle.Font = BodyBold;
             dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+            dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgv.ColumnHeadersHeight = 40;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 
